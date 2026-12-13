@@ -119,17 +119,26 @@ function safetyBreakdown(c,p){
   const q=p[4]?(valid(state.final[p[0]])&&Number.isInteger(Number(state.final[p[0]]))?Number(state.final[p[0]]):null):c.qty;
   return '<div class="line"><span>Original forecast</span><span>'+money(c.demand)+'</span></div><div class="line"><span>Additional coverage</span><span>'+money(c.safety.extra)+'</span></div><div class="line"><span>Reserve equivalent</span><span>'+c.safety.reserveUnits.toFixed(2)+' '+plural(p[1],2)+' · '+(c.safety.percent===null?'N/A':c.safety.percent.toFixed(2)+'%')+'</span></div><div class="line"><span>Adjusted coverage target</span><strong>'+money(c.safety.target)+'</strong></div><div class="line"><span>Actual projected coverage</span><strong>'+(!c.ready?'Complete forecasts and inventory':q===null?'Enter final bread quantity':money(c.stock+q*p[2]))+'</strong></div>'
 }
+function coverageText(value,base){
+ if(!valid(value))return 'Enter a valid nonnegative target.';
+ const extra=Math.max(0,Number(value)-base);
+ return 'Additional coverage: '+money(extra)+' · '+(base>0?(extra/base*100).toFixed(2)+'%':'N/A')+' · Adjusted target: '+money(base+extra)
+}
 function coveragePlanner(){
  const s=schedule();if(!s.ok)return '';
  const groups=[['Standard',sum(range(add(s.o,1),s.e))],['Bread',sum(range(s.o,s.e))]];
- return '<section id="coveragePlanner"><h2>Forecast Coverage Planner</h2><p class="muted">Explore desired sales coverage without changing the original forecast.</p>'+groups.map(([label,base],i)=>'<article><h3>'+label+' forecast</h3><strong>'+money(base)+'</strong><label>Desired coverage ($)<input type="number" min="0" step="0.01" value="'+base+'" oninput="coveragePreview(this,'+base+','+i+')"></label><div id="coverage-preview-'+i+'" aria-live="polite">Additional coverage: $0.00 · 0%</div></article>').join('')+'<button onclick="go(\'Safety Stock\')">Configure Safety Stock</button></section>'
+ return '<section id="coveragePlanner"><h2>Forecast Coverage Planner</h2><p class="muted">Explore desired sales coverage without changing the original forecast.</p>'+groups.map(([label,base],i)=>{
+ const saved=state.coverageTargets?.[i],target=valid(saved)?Number(saved):base;
+ return '<article><h3>'+label+' forecast</h3><strong>'+money(base)+'</strong><label>Desired coverage ($)<input type="number" min="0" step="0.01" value="'+target+'" oninput="coveragePreview(this,'+base+','+i+')"></label><div id="coverage-preview-'+i+'" aria-live="polite">'+coverageText(target,base)+'</div></article>'
+ }).join('')+'<button onclick="resetCoverageTargets()">Reset desired coverage</button> <button onclick="go(\'Safety Stock\')">Configure Safety Stock</button></section>'
 }
 function coveragePreview(input,base,i){
  const el=document.getElementById('coverage-preview-'+i);
- if(!valid(input.value)){el.textContent='Enter a valid nonnegative target.';return}
- const extra=Math.max(0,Number(input.value)-base);
- el.textContent='Additional coverage: '+money(extra)+' · '+(base>0?(extra/base*100).toFixed(2)+'%':'N/A')+' · Adjusted target: '+money(base+extra)
+ if(valid(input.value)){(state.coverageTargets??={})[i]=Number(input.value);save()}
+ else if(input.value===''){delete (state.coverageTargets??={})[i];save()}
+ el.textContent=coverageText(input.value,base)
 }
+function resetCoverageTargets(){delete state.coverageTargets;save();render()}
 function safetyBulk(){
  const scope=document.getElementById('ss-bulk-scope').value,mode=document.getElementById('ss-bulk-mode').value,value=document.getElementById('ss-bulk-value').value;
  const selected=[...document.querySelectorAll('.ss-bulk-product:checked')].map(x=>Number(x.value));
@@ -165,7 +174,7 @@ function yieldEdit(i,j,v){if(!valid(v)||Number(v)<=0){alert('Yield must be posit
 function move(i,d){let j=i+d;if(j<0||j>=state.products.length)return;[state.products[i],state.products[j]]=[state.products[j],state.products[i]];save();render()}
 function resetSettings(){if(confirm('Restore original yields and product order?')){state.products=clone(defaults);save();render()}}
 function resetForecasts(){if(confirm("Clear ALL saved sales forecasts and operating statuses, including dates outside this order? Inventory and settings will be kept.")){state.forecasts={};save();render()}}
-function newOrder(){if(confirm('Clear all inventory counts and final bread quantities? Forecasts and permanent settings are kept. Temporary safety stock overrides are cleared.')){state.counts={};state.final={};if(state.safety)state.safety.overrides={};save();render()}}
+function newOrder(){if(confirm('Clear all inventory counts and final bread quantities? Forecasts and permanent settings are kept. Temporary safety stock overrides are cleared.')){state.counts={};state.final={};delete state.coverageTargets;if(state.safety)state.safety.overrides={};save();render()}}
 function reviewSkipped(){let first=skippedProducts()[0];go('Inventory');let card=[...document.querySelectorAll('article')].find(a=>a.querySelector('h3')?.textContent===first);if(card){card.scrollIntoView({block:'center'});card.querySelector('input')?.focus({preventScroll:true})}}
 function skippedProducts(){return state.products.filter(([n,u,y,fields])=>fields.every((f,i)=>{let v=state.counts[n]?.[i];return v==null||v===''})).map(p=>p[0])}
 function copyOrder(confirmed=false,saving=false){

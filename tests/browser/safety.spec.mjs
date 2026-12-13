@@ -104,3 +104,21 @@ test('bulk safety preferences retain previous method values and new order clears
  const s=(await stored(p)).safety;
  expect(s.overrides).toEqual({});expect(s.preferences['Ground Beef'].value).toBe(2);
 });
+
+test('desired coverage survives tab navigation, forecast edits and reload',async({page:p})=>{
+ await button(p,'Forecast').click();
+ const planner=p.locator('#coveragePlanner');
+ await planner.locator('input').first().fill('45000');
+ await planner.locator('input').nth(1).fill('55000');
+ await button(p,'Enter inventory').click();
+ await button(p,'Forecast').click();
+ await expect(planner.locator('input').first()).toHaveValue('45000');
+ await expect(planner.locator('input').nth(1)).toHaveValue('55000');
+ await p.locator('.forecast-entry').nth(1).fill('12000');
+ await expect(planner.locator('input').first()).toHaveValue('45000');
+ await expect(planner.locator('#coverage-preview-0')).toContainText('$3,000.00');
+ await p.reload();await button(p,'Forecast').click();
+ await expect(planner.locator('input').first()).toHaveValue('45000');
+ await button(p,'Reset desired coverage').click();
+ await expect(planner.locator('input').first()).toHaveValue('42000');
+});

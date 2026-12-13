@@ -19,7 +19,7 @@ textarea{width:100%;min-height:12em}
   .recordDetail.hidden{display:block}
   .historyItem{break-inside:avoid}
 }
-</style></head><body><header><h1>FIVE GUYS</h1><strong>MASTER ORDER CALCULATOR — TEST</strong></header><main><nav id="nav"></nav><div id="app"></div><footer>Version 1.2.2 TEST · Local storage · Unofficial store tool</footer></main><script>
+</style></head><body><header><h1>FIVE GUYS</h1><strong>MASTER ORDER CALCULATOR — TEST</strong></header><main><nav id="nav"></nav><div id="app"></div><footer>Version 1.3.0 TEST · Local storage · Unofficial store tool</footer></main><script>
 const defaults=[["Hamburger Buns", "box", 1868, [["Bags", 187], ["Racks", 934]], true], ["Hot Dog Buns", "box", 17161, [["Bags", 2860], ["Racks", 17161]], true], ["Pickles", "case", 13176, [["Jars", 3294]], false], ["Potatoes", "bag", 664, [["Bags", 664]], false], ["Bacon", "case", 4857, [["Cases", 4857]], false], ["Ground Beef", "case", 675, [["Cases", 675]], false], ["Hot Dogs", "case", 35752, [["Cases", 35752], ["Bags", 8938]], false], ["Cheese", "case", 5407, [["Cases", 5407], ["Sleeves", 1352]], false], ["Lettuce", "case", 16234, [["Cases", 16234], ["Heads", 676]], false], ["Jalapeños", "case", 15939, [["Cases", 15939]], false], ["Green Peppers", "case", 22852, [["Cases", 22852]], false], ["Mushrooms", "case", 15308, [["Cases", 15308], ["Bags", 3827]], false], ["Onions", "bag", 14872, [["Bags", 14872]], false], ["Tomatoes", "case", 7334, [["Cases", 7334]], false]];
 const clone=x=>JSON.parse(JSON.stringify(x));
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -135,7 +135,7 @@ function safetyBulk(){
  const selected=[...document.querySelectorAll('.ss-bulk-product:checked')].map(x=>Number(x.value));
  if(!selected.length||!valid(value)){alert('Select products and enter a nonnegative value.');return}
  if(!confirm('Apply '+mode+' to '+selected.length+' selected products?'))return;
- const s=safetyState();for(const i of selected)s[scope][defaults[i][0]]={mode,value:Number(value)};
+ const s=safetyState();for(const i of selected){const n=defaults[i][0],previous=s[scope][n],values={...previous?.values};if(previous)values[previous.mode]=previous.value;values[mode]=Number(value);s[scope][n]={mode,value:Number(value),values};}
  save();render()
 }
 function safetyBulkPage(){
@@ -148,7 +148,7 @@ function safetyPage(){
  return '<article><h3>'+esc(n)+'</h3><small>'+money(p[2])+' per '+p[1]+' · '+(p[4]?'Bread':'Standard')+' forecast</small>'+['preferences','overrides'].map(scope=>{
  const v=s[scope][n]??{mode:'off',value:0};
  const id='ss-'+scope+'-'+defaults.findIndex(p=>p[0]===n);
- return '<details '+(scope==='preferences'?'open':'')+'><summary>'+(scope==='preferences'?'Permanent preference':'Current order override'+(s.overrides[n]?' (active)':''))+'</summary><label>Method<select id="'+id+'" onchange="safetyEdit(\''+n+'\',\''+scope+'\',this.value,null)">'+[['off','Off'],['fixed','Fixed Quantity'],['percentage','Percentage'],['target','Target Coverage']].map(([k,l])=>'<option value="'+k+'" '+(v.mode===k?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+(v.mode==='off'?'':'<label>'+(v.mode==='fixed'?'Additional '+plural(p[1],2):v.mode==='percentage'?'Additional percentage (%)':'Target coverage ($)')+'<input type="number" min="0" step="0.01" value="'+v.value+'" onchange="safetyEdit(\''+n+'\',\''+scope+'\',document.getElementById(\''+id+'\').value,this.value)"></label>')+(scope==='overrides'?'<button onclick="safetyClear(\''+n+'\')">Use permanent preference</button>':'')+'</details>'
+ return '<details '+(scope==='preferences'||s.overrides[n]?'open':'')+'><summary>'+(scope==='preferences'?'Permanent preference':'Current order override'+(s.overrides[n]?' (active)':''))+'</summary><label>Method<select id="'+id+'" onchange="safetyEdit(\''+n+'\',\''+scope+'\',this.value,null)">'+[['off','Off'],['fixed','Fixed Quantity'],['percentage','Percentage'],['target','Target Coverage']].map(([k,l])=>'<option value="'+k+'" '+(v.mode===k?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+(v.mode==='off'?'':'<label>'+(v.mode==='fixed'?'Additional '+plural(p[1],2):v.mode==='percentage'?'Additional percentage (%)':'Target coverage ($)')+'<input type="number" min="0" step="0.01" value="'+v.value+'" onchange="safetyEdit(\''+n+'\',\''+scope+'\',document.getElementById(\''+id+'\').value,this.value)"></label>')+(scope==='overrides'?'<button onclick="safetyClear(\''+n+'\')">Use permanent preference</button>':'')+'</details>'
  }).join('')+safetyBreakdown(c,p)+'</article>'
  }).join('')
 }
@@ -165,7 +165,7 @@ function yieldEdit(i,j,v){if(!valid(v)||Number(v)<=0){alert('Yield must be posit
 function move(i,d){let j=i+d;if(j<0||j>=state.products.length)return;[state.products[i],state.products[j]]=[state.products[j],state.products[i]];save();render()}
 function resetSettings(){if(confirm('Restore original yields and product order?')){state.products=clone(defaults);save();render()}}
 function resetForecasts(){if(confirm("Clear ALL saved sales forecasts and operating statuses, including dates outside this order? Inventory and settings will be kept.")){state.forecasts={};save();render()}}
-function newOrder(){if(confirm('Clear all inventory counts and final bread quantities? Forecasts and settings are kept.')){state.counts={};state.final={};if(state.safety)state.safety.overrides={};save();render()}}
+function newOrder(){if(confirm('Clear all inventory counts and final bread quantities? Forecasts and permanent settings are kept. Temporary safety stock overrides are cleared.')){state.counts={};state.final={};if(state.safety)state.safety.overrides={};save();render()}}
 function reviewSkipped(){let first=skippedProducts()[0];go('Inventory');let card=[...document.querySelectorAll('article')].find(a=>a.querySelector('h3')?.textContent===first);if(card){card.scrollIntoView({block:'center'});card.querySelector('input')?.focus({preventScroll:true})}}
 function skippedProducts(){return state.products.filter(([n,u,y,fields])=>fields.every((f,i)=>{let v=state.counts[n]?.[i];return v==null||v===''})).map(p=>p[0])}
 function copyOrder(confirmed=false,saving=false){

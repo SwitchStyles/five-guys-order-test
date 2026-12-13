@@ -91,3 +91,16 @@ test('coverage planner refreshes immediately on daily forecast input',async({pag
  await expect(planner.locator('#coverage-preview-0')).toContainText('$2,100.00');
  await expect(planner.locator('#coverage-preview-0')).toContainText('5.00%');
 });
+
+test('bulk safety preferences retain previous method values and new order clears overrides only',async({page:p})=>{
+ await configure(p);
+ await p.locator('#ss-bulk-mode').selectOption('fixed');
+ await p.locator('#ss-bulk-value').fill('2');
+ await p.locator('.ss-bulk-product').nth(5).check();
+ handle(p);await button(p,'Apply to selected products').click();
+ expect((await stored(p)).safety.preferences['Ground Beef'].values.percentage).toBe(5);
+ await p.evaluate(()=>safetyEdit('Ground Beef','overrides','target',45000));
+ handle(p);await p.evaluate(()=>newOrder());
+ const s=(await stored(p)).safety;
+ expect(s.overrides).toEqual({});expect(s.preferences['Ground Beef'].value).toBe(2);
+});

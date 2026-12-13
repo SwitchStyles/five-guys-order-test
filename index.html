@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#c8102e"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><title>Five Guys Master Order Calculator</title><style>
 *{box-sizing:border-box}body{margin:0;font:16px system-ui;background:var(--bg);color:var(--fg);--bg:#f3f3f3;--fg:#222;--card:white;--line:#ccc;--muted:#666}body.dark{--bg:#151515;--fg:#eee;--card:#242424;--line:#555;--muted:#bbb;color-scheme:dark}header{background:#c8102e;color:white;padding:22px;text-align:center}h1{margin:0;font-size:32px}main{max-width:850px;margin:auto;padding:12px}section,article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px;margin:10px 0}h2,h3{margin:0 0 12px}label{display:block;font-size:14px;margin:8px 0}input,select,button{font:inherit;padding:10px;border:1px solid var(--line);border-radius:7px;max-width:100%;color:var(--fg);background:var(--card)}input,select{width:100%}button{cursor:pointer;font-weight:600}button.primary{background:#c8102e;color:white;border:0}nav,.grid{display:flex;gap:8px;flex-wrap:wrap}nav button{flex:1}nav .active{background:#c8102e;color:white}.grid>label{flex:1;min-width:120px}.muted,small{color:var(--muted)}.warn{color:#b65a00;font-weight:600}.dark .warn{color:#ffb66b}.result{font-size:22px;font-weight:750}.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.line span:last-child{text-align:right}details{margin:10px 0}summary{cursor:pointer;font-weight:bold}button:disabled{opacity:.5}footer{text-align:center;padding:20px;color:var(--muted)}.hidden{display:none}input[type=date]{min-width:0}
-</style></head><body><header><h1>FIVE GUYS</h1><strong>MASTER ORDER CALCULATOR — TEST</strong></header><main><nav id="nav"></nav><div id="app"></div><footer>Version 1.1.3 TEST · Local storage · Unofficial store tool</footer></main><script>
+#orderHistory{overflow-wrap:anywhere}
+#orderHistory .grid{margin:12px 0;align-items:center}
+.compareCheck{width:auto;accent-color:#c8102e}
+#comparison{margin-top:16px;overflow:auto}
+#comparison table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#comparison :is(td,th){text-align:right;padding:7px 2px;border-bottom:1px solid var(--line)}
+#comparison :first-child:is(td,th){text-align:left}
+.recordDetail{margin-top:12px}
+.historyItem{margin-bottom:8px}
+textarea{width:100%;min-height:12em}
+@media(max-width:480px){#orderHistory,.record{padding:10px}#comparison{font-size:14px}}
+@media print{
+  body:has(#orderHistory){--bg:white;--card:white;--fg:black;--muted:#333;color-scheme:light;font-size:10pt}
+  body:has(#orderHistory) :is(header,nav,footer,.noPrint,main>section){display:none}
+  #orderHistory,.record{padding:0;border:0}
+  .record+.record{break-before:page}
+  .recordDetail.hidden{display:block}
+  .historyItem{break-inside:avoid}
+}
+</style></head><body><header><h1>FIVE GUYS</h1><strong>MASTER ORDER CALCULATOR — TEST</strong></header><main><nav id="nav"></nav><div id="app"></div><footer>Version 1.2.0 TEST · Local storage · Unofficial store tool</footer></main><script>
 const defaults=[["Hamburger Buns", "box", 1868, [["Bags", 187], ["Racks", 934]], true], ["Hot Dog Buns", "box", 17161, [["Bags", 2860], ["Racks", 17161]], true], ["Pickles", "case", 13176, [["Jars", 3294]], false], ["Potatoes", "bag", 664, [["Bags", 664]], false], ["Bacon", "case", 4857, [["Cases", 4857]], false], ["Ground Beef", "case", 675, [["Cases", 675]], false], ["Hot Dogs", "case", 35752, [["Cases", 35752], ["Bags", 8938]], false], ["Cheese", "case", 5407, [["Cases", 5407], ["Sleeves", 1352]], false], ["Lettuce", "case", 16234, [["Cases", 16234], ["Heads", 676]], false], ["Jalapeños", "case", 15939, [["Cases", 15939]], false], ["Green Peppers", "case", 22852, [["Cases", 22852]], false], ["Mushrooms", "case", 15308, [["Cases", 15308], ["Bags", 3827]], false], ["Onions", "bag", 14872, [["Bags", 14872]], false], ["Tomatoes", "case", 7334, [["Cases", 7334]], false]];
 const clone=x=>JSON.parse(JSON.stringify(x));
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -52,11 +71,12 @@ function inventoryNext(e){if(e.key!=='Enter')return;e.preventDefault();let field
 
 function finalQty(n,v){state.final[n]=v;save();render()}
 function go(t){tab=t;render();window.scrollTo(0,0)}
-function render(){document.body.classList.toggle('dark',state.dark);document.getElementById('nav').innerHTML=['Schedule','Forecast','Inventory','Summary','Settings'].map(t=>`<button class="${tab===t?'active':''}" onclick="go('${t}')">${t}</button>`).join('');let s=schedule(),out='';
+function render(){document.body.classList.toggle('dark',state.dark);document.getElementById('nav').innerHTML=['Schedule','Forecast','Inventory','Summary','Order History','Settings'].map(t=>`<button class="${tab===t?'active':''}" onclick="go('${t}')">${t}</button>`).join('');let s=schedule(),out='';
 if(tab==='Schedule'){out=`<section><h2>Order schedule</h2><label>Schedule<select onchange="changeMode(this.value)">${scheduleOptions()}<option value="custom" ${state.mode==='custom'?'selected':''}>Custom / holiday</option></select></label><label>Order placement date<input type="date" value="${esc(s.o)}" onchange="dateChange(this.value)"></label><p><button onclick="resetScheduleDate()">Reset to current date</button></p>${state.mode==='custom'?`<label>Delivery date<input type="date" value="${esc(s.d)}" onchange="set('delivery',this.value)"></label><label>Last consumption date (inclusive)<input type="date" value="${esc(s.e)}" onchange="set('end',this.value)"></label>`:''}${s.ok?`<div class="line"><span>Delivery</span><strong>${nice(s.d)}</strong></div><div class="line"><span>Standard consumption</span><span>${nice(add(s.o,1))} – ${nice(s.e)}</span></div><div class="line"><span>Bread consumption</span><span>${nice(s.o)} – ${nice(s.e)}</span></div><small>Standard products exclude order-day prep. Bread includes order day. Closed days contribute $0.</small>`:'<p class="warn">Enter valid dates in chronological order, within 60 days.</p>'}<p><button class="primary" onclick="go('Forecast')">Enter forecasts</button></p></section>`}
 if(tab==='Forecast'){out='<section><h2>Daily sales forecasts</h2><p class="muted">Saved by date. Reduced hours require your adjusted forecast.</p><button onclick="resetForecasts()">Reset Forecasts</button>';if(s.ok){for(let d of range(s.o,s.e)){let f=state.forecasts[d]||{};out+=`<article><strong>${nice(d)}</strong><div class="grid"><label>Operating status<select tabindex="-1" onchange="updateForecast('${d}','status',this.value)">${['normal','reduced','closed'].map(v=>`<option value="${v}" ${(f.status||'normal')===v?'selected':''}>${{normal:'Normal hours',reduced:'Reduced hours',closed:'Closed'}[v]}</option>`).join('')}</select></label><label>Sales ($)${f.status==='closed'?'<input disabled value="0">':forecastInput(d,f.sales)}</label></div></article>`}out+=`<p>Standard forecast: <strong id="standardForecast">${money(sum(range(add(s.o,1),s.e)))}</strong><br>Bread forecast: <strong id="breadForecast">${money(sum(range(s.o,s.e)))}</strong></p><button class="primary" onclick="go('Inventory')">Enter inventory</button>`}else out+='<p class="warn">Set a valid schedule first.</p>';out+='</section>'}
 if(tab==='Inventory'){out='<section><h2>Unprepped inventory</h2><p class="muted">Blank inventory fields count as zero. Use Next to move through fields. For bread, count all on-hand bread; for other products, exclude today’s prep. Do not count loose units twice.</p><button onclick="newOrder()">Clear counts / new order</button></section>';for(let p of state.products){let [n,u,y,fields,b]=p,c=calc(p),dec=['Jalapeños','Green Peppers','Onions','Tomatoes'].includes(n);out+=`<article><h3>${esc(n)}</h3><div class="grid">${fields.map((f,i)=>`<label>${esc(f[0])}${dec?' (partial allowed)':''}${inventoryInput(n,i,dec)}</label>`).join('')}</div><div class="inventory-result">${inventoryResult(c,u,b)}</div></article>`}out+='<button class="primary" onclick="go(\'Summary\')">View order summary</button>'}
-if(tab==='Summary'){out='<section><h2>Order summary</h2><p class="muted">Whole purchasing units for CrunchTime. Bread suggestions are not rounded to whole boxes.</p>';for(let p of state.products){let [n,u,y,f,b]=p,c=calc(p);out+=`<article><h3>${esc(n)}</h3>${c.ready?`<div class="line"><span>Calculated ${plural(u,2)}</span><strong>${c.exact.toFixed(2)}</strong></div>${b?`<label>Final order (whole boxes)${input(state.final[n],`finalQty('${n}',this.value)`)}</label>`:`<div class="result">${c.qty} ${plural(u,c.qty)}</div>`}${c.short>0?`<p class="warn">Potential ${b?'pre-thaw':'pre-delivery'} shortage: ${money(c.short)}. Incoming stock cannot cover earlier demand.</p>`:''}`:`<p class="warn">${!s.ok?'Invalid schedule. ':''}${!c.counted?'Inventory incomplete or invalid. ':''}${c.missing.length?'Missing forecasts: '+c.missing.map(nice).join(', '):''}</p>`}</article>`}out+=`<button class="primary" onclick="copyOrder()">Copy completed order</button><div id="copyStatus" aria-live="polite"></div></section>`}
+if(tab==='Summary'){out='<section><h2>Order summary</h2><p class="muted">Whole purchasing units for CrunchTime. Bread suggestions are not rounded to whole boxes.</p>';for(let p of state.products){let [n,u,y,f,b]=p,c=calc(p);out+=`<article><h3>${esc(n)}</h3>${c.ready?`<div class="line"><span>Calculated ${plural(u,2)}</span><strong>${c.exact.toFixed(2)}</strong></div>${b?`<label>Final order (whole boxes)${input(state.final[n],`finalQty('${n}',this.value)`)}</label>`:`<div class="result">${c.qty} ${plural(u,c.qty)}</div>`}${c.short>0?`<p class="warn">Potential ${b?'pre-thaw':'pre-delivery'} shortage: ${money(c.short)}. Incoming stock cannot cover earlier demand.</p>`:''}`:`<p class="warn">${!s.ok?'Invalid schedule. ':''}${!c.counted?'Inventory incomplete or invalid. ':''}${c.missing.length?'Missing forecasts: '+c.missing.map(nice).join(', '):''}</p>`}</article>`}out+=`<button class="primary" onclick="copyOrder()">Copy completed order</button> <button onclick="copyOrder(false,true)">Save completed order</button><div id="copyStatus" aria-live="polite"></div></section>`}
+if(tab==='Order History')out=historyPage();
 if(tab==='Settings'){out=`<section><h2>Settings</h2><button onclick="set('dark',!state.dark)">${state.dark?'Switch to light mode':'Switch to dark mode'}</button><p><button onclick="backup()">Export backup</button> <button onclick="document.getElementById('restore').click()">Import backup</button><input class="hidden" id="restore" type="file" accept=".json" onchange="restore(this.files[0])"></p><p class="muted">Yields are independently editable to preserve the verified sheet values. For single-unit inventory matching the order unit, changing either yield updates both; pickle case yield is four times jar yield.</p></section>`;out+=scheduleSettings();state.products.forEach((p,i)=>{out+=`<article><h3>${esc(p[0])}</h3><div class="grid"><label>Order yield ($/${p[1]})${input(p[2],`yieldEdit(${i},-1,this.value)`,'0.01')}</label>${p[3].map((f,j)=>`<label>${esc(f[0])} yield ($)${input(f[1],`yieldEdit(${i},${j},this.value)`,'0.01')}</label>`).join('')}</div><button ${i===0?'disabled':''} onclick="move(${i},-1)">↑ Move up</button> <button ${i===state.products.length-1?'disabled':''} onclick="move(${i},1)">↓ Move down</button></article>`});out+='<button onclick="resetSettings()">Restore default yields and order</button>'}
 document.getElementById('app').innerHTML=out+(!storageOK?'<p class="warn">Local saving failed. Export a backup.</p>':'')}
 function yieldEdit(i,j,v){if(!valid(v)||Number(v)<=0){alert('Yield must be positive.');render();return}let p=state.products[i],n=Number(v);if(j===-1)p[2]=n;else p[3][j][1]=n;if(p[0]==='Pickles'){if(j===-1)p[3][0][1]=n/4;else p[2]=n*4}else if(p[3][0][0].toLowerCase()===p[1]+'s'){if(j===-1)p[3][0][1]=n;else if(j===0)p[2]=n}save();render()}
@@ -66,8 +86,281 @@ function resetForecasts(){if(confirm("Clear ALL saved sales forecasts and operat
 function newOrder(){if(confirm('Clear all inventory counts and final bread quantities? Forecasts and settings are kept.')){state.counts={};state.final={};save();render()}}
 function reviewSkipped(){let first=skippedProducts()[0];go('Inventory');let card=[...document.querySelectorAll('article')].find(a=>a.querySelector('h3')?.textContent===first);if(card){card.scrollIntoView({block:'center'});card.querySelector('input')?.focus({preventScroll:true})}}
 function skippedProducts(){return state.products.filter(([n,u,y,fields])=>fields.every((f,i)=>{let v=state.counts[n]?.[i];return v==null||v===''})).map(p=>p[0])}
-async function copyOrder(confirmed=false){let lines=[];for(let p of state.products){let c=calc(p),v=p[4]?state.final[p[0]]:c.qty;if(!c.ready||!valid(v)||!Number.isInteger(Number(v))){document.getElementById('copyStatus').textContent='Complete all forecasts, counts and whole-box bread decisions first.';return}lines.push(`${p[0]}: ${v} ${plural(p[1],v)}`)}let skipped=skippedProducts();if(skipped.length&&!confirmed){let status=document.getElementById('copyStatus');status.innerHTML=`<div class="warn" role="alert">Uncounted inventory</div><p>No inventory count was entered for:</p><ul>${skipped.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p>Treat these products as zero inventory and continue?</p><div class="grid"><button class="primary" onclick="copyOrder(true)">Treat as zero &amp; copy</button><button onclick="reviewSkipped()">Review inventory</button></div>`;status.scrollIntoView({block:'nearest'});return}let text=`Order ${schedule().o} | Delivery ${schedule().d}\n`+lines.join('\n');try{await navigator.clipboard.writeText(text);document.getElementById('copyStatus').textContent='Copied.'}catch(e){let a=document.createElement('textarea');a.value=text;document.getElementById('copyStatus').replaceChildren(a);a.select()}}
-function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='five-guys-order-backup.json';a.click();URL.revokeObjectURL(a.href)}
-async function restore(file){try{let v=JSON.parse(await file.text());if(!Array.isArray(v.products)||v.products.length!==14||!defaults.every(p=>v.products.some(q=>q[0]===p[0]&&q[2]>0&&q[3].length===p[3].length&&q[3].every(f=>f[1]>0)))||!v.forecasts||!v.counts||!v.final)throw Error();if(confirm('Replace saved app data with this backup?')){state=v;draftSchedules=null;normalizeSchedules();save();render()}}catch(e){alert('Invalid backup file.')}}
+function copyOrder(confirmed=false,saving=false){
+  const status=document.getElementById('copyStatus'), lines=[];
+  for(const p of state.products){
+    const c=calc(p), v=p[4]?state.final[p[0]]:c.qty;
+    if(!c.ready||!valid(v)||!Number.isInteger(Number(v))){
+      status.textContent='Complete all forecasts, counts and whole-box bread decisions first.';
+      return;
+    }
+    lines.push(`${p[0]}: ${v} ${plural(p[1],v)}`);
+  }
+  const skipped=skippedProducts();
+  if(skipped.length&&!confirmed){
+    status.innerHTML=`<div class="warn" role="alert">Uncounted inventory</div>
+      <p>No inventory count was entered for:</p><ul>${skipped.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+      <p>Treat these products as zero inventory and continue?</p>
+      <div class="grid"><button class="primary" onclick="copyOrder(true,${saving})">Treat as zero &amp; ${saving?'save':'copy'}</button>
+      <button onclick="reviewSkipped()">Review inventory</button></div>`;
+    status.scrollIntoView({block:'nearest'});
+    return;
+  }
+  if(saving)return saveRecord(status);
+  return writeOrder(`Order ${schedule().o} | Delivery ${schedule().d}\n`+lines.join('\n'),'copyStatus');
+}
+async function writeOrder(text,id){
+  const status=document.getElementById(id);
+  try{await navigator.clipboard.writeText(text);status.textContent='Copied.'}
+  catch{const a=document.createElement('textarea');a.readOnly=true;a.value=text;status.replaceChildren(a);a.select()}
+}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...state,history:records()},null,2)],{type:'application/json'}));a.download='five-guys-order-backup.json';a.click();URL.revokeObjectURL(a.href)}
+// Order History v1. Only the active consumption window belongs in a shared file.
+const historyFormat='fg-order-test-history-v1';
+const records=()=>state.history??[];
+const isMap=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const validDate=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&add(x,0)===x;
+const numeric=x=>typeof x==='number'&&Number.isFinite(x);
+const entry=x=>numeric(x)||typeof x==='string'&&(x===''||/^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(x)&&Number.isFinite(+x));
+function check(ok){if(!ok)throw Error('Invalid order data')}
+function validateInputs(v){
+  check(validSchedules(v.schedules)&&v.schedules.every(s=>Object.keys(s).length===3));
+  check(v.mode==='custom'||v.schedules.some(s=>s.id===v.mode));
+  check(validDate(v.order)&&[v.delivery,v.end].every(x=>x===''||validDate(x)));
+  check(Array.isArray(v.products)&&v.products.length===defaults.length);
+  for(const [name,unit,,fields,bread] of defaults){
+    const p=v.products.find(x=>x[0]===name);
+    check(Array.isArray(p)&&p.length===5&&p[1]===unit&&numeric(p[2])&&p[2]>0&&p[4]===bread);
+    check(Array.isArray(p[3])&&p[3].length===fields.length&&p[3].every((f,i)=>
+      Array.isArray(f)&&f.length===2&&f[0]===fields[i][0]&&numeric(f[1])&&f[1]>0));
+  }
+  check(isMap(v.forecasts)&&isMap(v.counts)&&isMap(v.final));
+  for(const [date,f] of Object.entries(v.forecasts)){
+    check(validDate(date)&&isMap(f)&&Object.keys(f).every(k=>['sales','status'].includes(k)));
+    check(f.sales===undefined||entry(f.sales));
+    check(f.status===undefined||['normal','closed','reduced'].includes(f.status));
+  }
+  for(const [name,fields] of Object.entries(v.counts)){
+    const p=defaults.find(x=>x[0]===name);
+    check(p&&isMap(fields)&&Object.entries(fields).every(([i,x])=>p[3].some((_,j)=>String(j)===i)&&entry(x)));
+  }
+  for(const [name,x] of Object.entries(v.final))check(defaults.some(p=>p[0]===name&&p[4])&&entry(x));
+}
+function snapshot(savedAt=new Date().toISOString()){
+  const {o,d,e,ok}=schedule();
+  check(ok);
+  const {products,schedules,mode,counts,final}=state;
+  const forecasts=Object.fromEntries(range(o,e).map(date=>[date,state.forecasts[date]]));
+  const items=products.map(p=>{
+    const c=calc(p), quantity=p[4]?Number(final[p[0]]):c.qty;
+    check(c.ready&&(!p[4]||valid(final[p[0]]))&&Number.isInteger(quantity));
+    check([c.exact,c.stock,c.demand,c.short].every(numeric));
+    return {name:p[0],dates:c.dates,stock:c.stock,demand:c.demand,short:c.short,
+      suggested:p[4]?c.exact:c.qty,exact:c.exact,quantity};
+  });
+  const record={savedAt,order:o,delivery:d,end:e,mode,schedules,products,counts,final,forecasts,items,skipped:skippedProducts()};
+  validateInputs(record);
+  return clone(record);
+}
+// Object key order and file timestamps do not define a new order.
+function canonical(value){
+  return JSON.stringify(value,(_,x)=>isMap(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
+}
+function identity({savedAt,...record}){
+  const {counts,products,final,forecasts}=record;
+  const number=x=>x==null||x===''?null:Number(x);
+  return canonical({...record,
+    counts:products.map(([n,,,fields])=>fields.map((_,i)=>number(counts[n]?.[i]))),
+    final:products.filter(p=>p[4]).map(p=>Number(final[p[0]])),
+    forecasts:Object.fromEntries(Object.entries(forecasts).map(([d,f])=>[d,[f.status||'normal',number(f.sales)]]))});
+}
+function validateRecord(r){
+  validateInputs(r);
+  check(typeof r.savedAt==='string'&&new Date(r.savedAt).toISOString()===r.savedAt);
+  // Synchronous replay against detached inputs catches inconsistent quantities and dates.
+  const active=state;
+  try{
+    state=r;
+    check(canonical(snapshot(r.savedAt))===canonical(r));
+  }finally{state=active}
+}
+function mergeHistory(existing,incoming){
+  check(Array.isArray(incoming));
+  const merged=[...existing], keys=new Set(existing.map(identity));
+  for(const r of incoming){
+    validateRecord(r);
+    const key=identity(r);
+    if(!keys.has(key)){keys.add(key);merged.push(clone(r))}
+  }
+  return merged;
+}
+function freezeHistory(value){
+  if(value&&typeof value==='object'&&!Object.isFrozen(value)){
+    Object.values(value).forEach(freezeHistory);
+    Object.freeze(value);
+  }
+}
+freezeHistory(state.history);
+// Commit only after a successful single-key write, including on quota errors.
+function commitData(next){
+  freezeHistory(next.history);
+  try{localStorage.setItem('fg-order-test-v1',JSON.stringify(next))}
+  catch{alert('Storage full or unavailable. No changes saved. Export a backup.');return false}
+  state=next;
+  storageOK=true;
+  return true;
+}
+function saveRecord(status){
+  let r;
+  try{r=snapshot()}catch{status.textContent='Check order dates, quantities and yields.';return}
+  const all=records(), key=identity(r);
+  if(all.some(x=>identity(x)===key)){status.textContent='This order is already saved.';return}
+  if(all.some(x=>x.order===r.order)&&!confirm('Save a revision for '+r.order+'? The original will be kept.'))return;
+  if(commitData({...state,history:[...all,r]})){resetFilters();status.textContent='Saved to Order History.'}
+}
+function deleteRecord(i){
+  if(!confirm('Delete this saved order for '+records()[i].order+'? This cannot be undone.'))return;
+  if(commitData({...state,history:records().filter((_,j)=>j!==i)})){chosen=[];render()}
+}
+async function importHistory(file){
+  if(!file)return;
+  try{
+    const data=JSON.parse(await file.text());
+    check(isMap(data)&&data.format===historyFormat&&Object.keys(data).length===2);
+    const history=mergeHistory(records(),data.orders);
+    const added=history.length-records().length;
+    if(added&&!commitData({...state,history}))return;
+    resetFilters();
+    render();
+    alert(added+' added, '+(data.orders.length-added)+' duplicates skipped.');
+  }catch{alert('Invalid history file. No orders imported.')}
+}
+async function restore(file){
+  if(!file)return;
+  try{
+    const v=JSON.parse(await file.text());
+    check(isMap(v)&&Object.keys(v).every(k=>['schedules','products','mode','order','delivery','end','forecasts','counts','final','dark','history'].includes(k)));
+    if(v.schedules===undefined)v.schedules=clone(defaultSchedules);
+    validateInputs(v);
+    check(typeof v.dark==='boolean');
+    const hasHistory=v.history!==undefined;
+    v.history=hasHistory?mergeHistory([],v.history):records();
+    if(confirm('Replace saved app data with this backup? '+(hasHistory?'History will be replaced.':'Existing history will be kept.'))&&commitData(v)){
+      draftSchedules=null;resetFilters();render();
+    }
+  }catch{alert('Invalid backup file.')}
+}
+let filters={from:'',to:'',search:''}, chosen=[];
+function resetFilters(){filters={from:'',to:'',search:''};chosen=[]}
+function matching(){
+  const {from,to,search}=filters;
+  return records().map((r,i)=>({r,i})).filter(({r})=>
+    (!from||r.order>=from)&&(!to||r.order<=to)&&
+    [r.order,r.delivery,nice(r.order),nice(r.delivery)].some(s=>s.toLowerCase().includes(search.trim().toLowerCase())))
+    .sort((a,b)=>b.r.order.localeCompare(a.r.order)||b.r.savedAt.localeCompare(a.r.savedAt));
+}
+function downloadHistory(csv){
+  const orders=matching().map(x=>x.r);
+  if(!orders.length)return;
+  const data=csv?csvReport(orders):JSON.stringify({format:historyFormat,orders},null,2);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([data],{type:csv?'text/csv;charset=utf-8':'application/json'}));
+  a.download='order-history-'+orders.at(-1).order+'-to-'+orders[0].order+(csv?'.csv':'.json');
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function forecastLabel(date,f){
+  return date+' '+(f.status||'normal')+' '+(f.status==='closed'?'$0':money(Number(f.sales)));
+}
+function scheduleLabel(r){
+  return r.schedules.map(s=>(s.id===r.mode?'Active ':'')+weekdays[s.o]+' → '+weekdays[s.d]).join(', ');
+}
+function csvReport(orders){
+  const rows=[['Order','Delivery','Saved UTC','Mode','Schedules','Product','Unit','Consumption start','Through',
+    'Order yield USD','Count unit','Count','Count yield USD','Second unit','Second count','Second yield USD','Skipped','Stock USD','Forecast USD','Shortage USD','Exact','Suggested','Final','Daily forecasts']];
+  for(const r of orders){
+    const daily=Object.entries(r.forecasts).map(([d,f])=>forecastLabel(d,f)).join(' | ');
+    r.products.forEach(([name,unit,y,fields],i)=>{
+      const c=r.items[i];
+      // One product per row so spreadsheet totals cannot double-count multi-unit inventory.
+      const counts=fields.flatMap(([label,value],j)=>[label,r.counts[name]?.[j]??'',value]);
+      if(fields.length===1)counts.push('','','');
+      rows.push([r.order,r.delivery,r.savedAt,r.mode,scheduleLabel(r),name,unit,c.dates[0],r.end,
+        y,...counts,r.skipped.includes(name)?'Yes':'No',c.stock,c.demand,c.short,c.exact,c.suggested,c.quantity,daily]);
+    });
+  }
+  const cell=x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
+  return '\uFEFF'+rows.map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n';
+}
+function copyRecord(i){
+  const r=records()[i];
+  const lines=r.items.map(({name,quantity},j)=>name+': '+quantity+' '+plural(r.products[j][1],quantity));
+  return writeOrder('Order '+r.order+' | Delivery '+r.delivery+'\n'+lines.join('\n'),'copied'+i);
+}
+function detail(r){
+  return `<p>Consumption ends ${r.end} · ${esc(r.mode)}<br>${esc(scheduleLabel(r))}</p>
+    <h3>Daily forecasts</h3>${Object.entries(r.forecasts).map(([d,f])=>esc(forecastLabel(d,f))).join('<br>')}
+    ${r.skipped.length?'<p class="warn">Uncounted, treated as zero — '+esc(r.skipped.join(', '))+'</p>':''}
+    ${r.products.map(([n,u,y,fields,b],j)=>{
+      const c=r.items[j];
+      return `<div class="historyItem"><div class="line"><b>${esc(n)}</b><strong>${c.quantity} ${plural(u,c.quantity)}</strong></div>
+        Suggested ${b?c.suggested.toFixed(2):c.suggested} · ${money(y)} per ${u}<br>
+        ${fields.map(([label,value],k)=>esc(label)+' '+(esc(r.counts[n]?.[k])||'blank')+' ('+money(value)+' each)').join(' · ')}<br>
+        <small>${c.dates[0]} – ${r.end} · Demand ${money(c.demand)} · On hand ${money(c.stock)}</small>
+        ${c.short?'<div class="warn">Potential '+(b?'pre-thaw':'pre-delivery')+' shortage '+money(c.short)+'</div>':''}</div>`;
+    }).join('')}`;
+}
+function compareOrders(){
+  if(chosen.length!==2)return '<p>Select two orders to compare final quantities. '+chosen.length+' selected.</p>';
+  const [a,b]=chosen.map(i=>records()[i]);
+  return `<h3>Final quantities</h3><p>A · #${chosen[0]+1} · ${a.order} · ${new Date(a.savedAt).toLocaleString()}<br>B · #${chosen[1]+1} · ${b.order} · ${new Date(b.savedAt).toLocaleString()}</p>
+    <table><thead><tr><th>Product</th><th>A</th><th>B</th><th>Change</th></tr></thead><tbody>
+    ${a.items.map(({name,quantity},j)=>{
+      const other=b.items.find(x=>x.name===name).quantity, delta=other-quantity;
+      return `<tr><td>${esc(name)} (${a.products[j][1]})</td><td>${quantity}</td><td>${other}</td><td>${delta>0?'+':''}${delta}</td></tr>`;
+    }).join('')}</tbody></table>`;
+}
+function toggleCompare(i,on){
+  chosen=on?[...chosen,i]:chosen.filter(j=>j!==i);
+  document.querySelectorAll('.compareCheck').forEach(el=>el.disabled=!el.checked&&chosen.length===2);
+  document.getElementById('comparison').innerHTML=compareOrders();
+}
+function historyResults(){
+  const list=matching();
+  if(filters.from&&filters.to&&filters.from>filters.to)return '<p class="warn">Start date must precede or equal end date.</p>';
+  if(!list.length)return records().length?'<p>No matching orders.</p>':'<p>Save a completed order from Summary to see it here.</p>';
+  return `<p>${list.length} saved order(s) · All matching orders included in exports</p>
+    <div class="grid noPrint"><button onclick="downloadHistory(false)">Export JSON</button>
+    <button onclick="downloadHistory(true)">Export CSV</button><button onclick="window.print()">Print / Save PDF</button></div>
+    <div id="comparison" class="noPrint" aria-live="polite">${compareOrders()}</div>
+    ${list.map(({r,i})=>`<article class="record">
+      <h3>Order ${r.order}</h3>Delivery ${r.delivery}<br><small>Saved ${new Date(r.savedAt).toLocaleString()} · #${i+1}</small>
+      <div class="grid noPrint"><label><input type="checkbox" class="compareCheck" onchange="toggleCompare(${i},this.checked)"> Compare</label>
+      <button onclick="copyRecord(${i})">Copy order</button><button onclick="deleteRecord(${i})">Delete</button></div>
+      <div id="copied${i}" class="noPrint" role="status"></div>
+      <button class="noPrint" aria-expanded="false" onclick="toggleDetail(this)">View order</button>
+      <div class="recordDetail hidden">${detail(r)}</div></article>`).join('')}`;
+}
+function toggleDetail(button){
+  const hidden=button.nextElementSibling.classList.toggle('hidden');
+  button.setAttribute('aria-expanded',String(!hidden));
+  button.textContent=hidden?'View order':'Hide order';
+}
+function filterHistory(key,value){
+  filters[key]=value;
+  chosen=[];
+  document.getElementById('historyResults').innerHTML=historyResults();
+}
+function historyPage(){
+  chosen=[];
+  return `<section id="orderHistory"><h2>Order History</h2>
+    <div class="noPrint"><p>Read-only snapshots on this device. Import a shared JSON file to add orders without changing your current order.</p>
+    <button onclick="document.getElementById('historyFile').click()">Import history</button>
+    <input class="hidden" type="file" id="historyFile" accept=".json" onchange="importHistory(this.files[0]);this.value=''">
+    <label>Search order or delivery date<input type="search" value="${esc(filters.search)}" placeholder="2026-12 or Dec 15" oninput="filterHistory('search',this.value)"></label>
+    <div class="grid"><label>Order date from<input type="date" value="${filters.from}" oninput="filterHistory('from',this.value)"></label>
+    <label>Order date through<input type="date" value="${filters.to}" oninput="filterHistory('to',this.value)"></label></div>
+    <button onclick="resetFilters();render()">Clear filters</button></div>
+    <div id="historyResults">${historyResults()}</div></section>`;
+}
 save();render();if('serviceWorker'in navigator&&location.protocol==='https:'){let reg;const banner=document.createElement('section');banner.hidden=true;banner.setAttribute('role','status');const heading=document.createElement('strong'),message=document.createElement('p'),button=document.createElement('button');heading.textContent='Application update available';message.textContent='Your saved order data will be preserved.';button.textContent='Update now';button.className='primary';button.onclick=()=>{save();if(reg&&reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});else location.reload()};banner.append(heading,message,button);document.getElementById('nav').before(banner);let controlled=!!navigator.serviceWorker.controller,reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled&&!reloading){reloading=true;location.reload()}controlled=true});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{reg=r;function checkWaiting(){if(r.waiting&&navigator.serviceWorker.controller)banner.hidden=false}checkWaiting();r.addEventListener('updatefound',()=>{const worker=r.installing;if(worker)worker.addEventListener('statechange',checkWaiting)});function check(){if(navigator.onLine)r.update().catch(()=>{})}check();window.addEventListener('online',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000)}).catch(()=>{});}
 </script></body></html>

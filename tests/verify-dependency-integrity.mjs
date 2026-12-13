@@ -6,8 +6,7 @@ for(const [path,p] of Object.entries(lock.packages)){
  const name=path.replace(/^node_modules\//,'');
  const dist=JSON.parse(execFileSync('npm',['view',name+'@'+p.version,'dist','--json','--registry=https://registry.npmjs.org'],{encoding:'utf8'}));
  if(dist.tarball!==p.resolved||!/^sha512-/.test(dist.integrity))throw Error('Unexpected registry metadata: '+name);
- if(p.integrity&&p.integrity!==dist.integrity)throw Error('Integrity mismatch: '+name);
- p.integrity=dist.integrity;
+ if(p.integrity!==dist.integrity)throw Error('Integrity mismatch: '+name);
  console.log(name+'@'+p.version+' '+p.integrity);
 }
-fs.writeFileSync('package-lock.json',JSON.stringify(lock,null,2)+'\n');
+

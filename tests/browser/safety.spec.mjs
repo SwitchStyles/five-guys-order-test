@@ -78,3 +78,16 @@ test('safety backup validates retained values and restores settings',async({page
  await p.evaluate(async data=>{window.alert=message=>{window.lastBackupError=message};await restore(new File([JSON.stringify(data)],'backup.json',{type:'application/json'}))},invalid);
  expect(await p.evaluate(()=>window.lastBackupError)).toBe('Invalid backup file.');expect((await stored(p)).safety).toEqual(data.safety);
 });
+
+test('coverage planner refreshes immediately on daily forecast input',async({page:p})=>{
+ await button(p,'Forecast').click();
+ const planner=p.locator('#coveragePlanner');
+ await expect(planner.locator('article').nth(0).locator('strong')).toHaveText('$40,000.00');
+ await expect(planner.locator('article').nth(1).locator('strong')).toHaveText('$50,000.00');
+ await p.locator('.forecast-entry').nth(1).fill('12000');
+ await expect(planner.locator('article').nth(0).locator('strong')).toHaveText('$42,000.00');
+ await expect(planner.locator('article').nth(1).locator('strong')).toHaveText('$52,000.00');
+ await planner.locator('input').first().fill('44100');
+ await expect(planner.locator('#coverage-preview-0')).toContainText('$2,100.00');
+ await expect(planner.locator('#coverage-preview-0')).toContainText('5.00%');
+});

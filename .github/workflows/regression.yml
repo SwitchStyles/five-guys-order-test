@@ -16,7 +16,7 @@ jobs:
           set -o pipefail
           node --test tests/unit.test.mjs | tee node-test-report.txt
       - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium firefox
+      - run: npx playwright install chromium firefox
       - run: npx playwright test
       - uses: actions/upload-artifact@v4
         if: always()

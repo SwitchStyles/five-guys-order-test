@@ -50,6 +50,14 @@ const decimalProducts=['Jalapeños','Green Peppers','Onions','Tomatoes'];
 let replayingHistory=false;
 const partial=(name,source=state)=>Object.hasOwn(packSizes,name)&&(source===state&&!replayingHistory||source.partialCases?.[name]===true);
 const allowsDecimal=(name,index)=>decimalProducts.includes(name)||(index===0&&partial(name));
+// Safety stock targets are expressed in sales coverage, not purchase cost.
+function safetyCoverage(demand,y,stock,config={mode:'off',value:0},enabled=true){
+  const mode=enabled?config.mode:'off',v=Number(config.value);
+  if(!Number.isFinite(v)||v<0||!['off','fixed','percentage','target'].includes(mode))throw Error('Invalid safety stock');
+  const extra=mode==='fixed'?v*y:mode==='percentage'?demand*v/100:mode==='target'?Math.max(0,v-demand):0;
+  const target=demand+extra,exact=Math.max(0,target-stock)/y;
+  return {mode,extra,target,exact,qty:Math.ceil(Math.max(0,exact-1e-10)),reserveUnits:extra/y,percent:demand>0?extra/demand*100:null};
+}
 function calc(p){
   let {o,d,e,ok}=schedule();
   let [name,unit,y,fields,bread]=p;
@@ -63,7 +71,7 @@ function calc(p){
   const stock=partial(name)
     ? (amount(0)+amount(1)/packSizes[name])*fields[0][1]
     : fields.reduce((a,f,i)=>a+amount(i)*f[1],0);
-  let demand=sum(dates);let preDates=ok?range(start,add(d,bread?0:-1)):[];let pre=sum(preDates);let exact=Math.max(0,demand-stock)/y;let ready=ok&&!missing.length&&counted&&y>0&&fields.every(f=>f[1]>0);return {ready,missing,counted,stock,demand,pre,short:Math.max(0,pre-stock),exact,qty:Math.ceil(Math.max(0,exact-1e-10)),dates}}
+  let demand=sum(dates);let preDates=ok?range(start,add(d,bread?0:-1)):[];let pre=sum(preDates);let safety=safetyCoverage(demand,y,stock);let exact=safety.exact;let ready=ok&&!missing.length&&counted&&y>0&&fields.every(f=>f[1]>0);return {ready,missing,counted,stock,demand,pre,short:Math.max(0,pre-stock),exact,qty:Math.ceil(Math.max(0,exact-1e-10)),dates}}
 function set(k,v){state[k]=v;save();render()}
 function changeMode(v){let old=schedule();state.mode=v;if(v!=='custom')state.order=next(today(),activeSchedule().o);else{state.delivery=old.d;state.end=old.e}save();render()}
 function resetScheduleDate(){state.order=state.mode==='custom'?today():next(today(),activeSchedule().o);if(state.mode==='custom'){state.delivery=add(state.order,1);state.end=add(state.delivery,4)}save();render()}

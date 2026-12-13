@@ -31,7 +31,7 @@ test('forecast reset and new order preserve unrelated settings',async({page})=>{
  accept(page);await page.getByRole('button',{name:'Clear counts / new order'}).click();const reset=await saved(page);expect(reset.counts).toEqual({});expect(reset.final).toEqual({});expect(reset.forecasts).toEqual(prior.forecasts);expect(reset.products).toEqual(prior.products);
 });
 test('holiday schedule closed and reduced hours',async({page})=>{
- await page.getByLabel('Schedule',{exact:true}).selectOption('custom');await date(page,'Order placement date','2026-12-24');await date(page,'Delivery date','2026-12-26');await date(page,'Last consumption date (inclusive)','2026-12-30');await nav(page,'Forecast');
+ await page.locator('#app select').filter({has:page.locator('option[value="custom"]')}).selectOption('custom');await date(page,'Order placement date','2026-12-24');await date(page,'Delivery date','2026-12-26');await date(page,'Last consumption date (inclusive)','2026-12-30');await nav(page,'Forecast');
  for(const f of await page.locator('.forecast-entry').all())await f.fill('1000');
  const days=page.locator('article');await days.nth(1).getByLabel('Operating status').selectOption('closed');await expect(days.nth(1).getByRole('textbox')).toBeDisabled();await days.first().getByLabel('Operating status').selectOption('reduced');await days.first().locator('.forecast-entry').fill('500');
  await expect(page.locator('#standardForecast')).toHaveText('$5,000.00');await expect(page.locator('#breadForecast')).toHaveText('$5,500.00');await page.reload();await nav(page,'Forecast');await expect(page.locator('#breadForecast')).toHaveText('$5,500.00');

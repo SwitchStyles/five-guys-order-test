@@ -208,7 +208,7 @@ function check(ok){if(!ok)throw Error('Invalid order data')}
 function validateInputs(v){
   if(v.safety!==undefined){
     check(isMap(v.safety)&&typeof v.safety.enabled==='boolean');
-    for(const k of ['preferences','overrides'])check(isMap(v.safety[k])&&Object.entries(v.safety[k]).every(([n,c])=>defaults.some(p=>p[0]===n)&&isMap(c)&&['off','fixed','percentage','target'].includes(c.mode)&&numeric(c.value)&&c.value>=0));
+    for(const k of ['preferences','overrides'])check(isMap(v.safety[k])&&Object.entries(v.safety[k]).every(([n,c])=>defaults.some(p=>p[0]===n)&&isMap(c)&&['off','fixed','percentage','target'].includes(c.mode)&&numeric(c.value)&&c.value>=0&&(c.values===undefined||isMap(c.values)&&Object.entries(c.values).every(([m,v])=>['off','fixed','percentage','target'].includes(m)&&numeric(v)&&v>=0))));
   }
   if(v.partialCases!==undefined){
     check(isMap(v.partialCases)&&Object.entries(v.partialCases).every(([name,value])=>
@@ -375,9 +375,14 @@ function equivalent(r,name){
   const counts=r.counts[name];
   return Number(counts?.[0]||0)+Number(counts?.[1]||0)/packSizes[name];
 }
+function historicalCoverage(r,c,y){
+ const config=r.safety?.overrides?.[c.name]??r.safety?.preferences?.[c.name]??{mode:'off',value:0};
+ const s=safetyCoverage(c.demand,y,c.stock,config,r.safety?.enabled===true);
+ return {...s,value:s.mode==='off'?0:config.value,projected:c.stock+c.quantity*y};
+}
 function csvReport(orders){
   const rows=[['Order','Delivery','Saved UTC','Mode','Schedules','Product','Unit','Consumption start','Through',
-    'Order yield USD','Count unit','Count','Count yield USD','Second unit','Second count','Second yield USD','Skipped','Stock USD','Forecast USD','Shortage USD','Exact','Suggested','Final','Daily forecasts','Counting mode','Case equivalent']];
+    'Order yield USD','Count unit','Count','Count yield USD','Second unit','Second count','Second yield USD','Skipped','Stock USD','Forecast USD','Shortage USD','Exact','Suggested','Final','Daily forecasts','Counting mode','Case equivalent','Safety stock method','Safety stock value','Additional coverage USD','Adjusted target USD','Reserve units','Reserve percent','Projected coverage USD']];
   for(const r of orders){
     const daily=Object.entries(r.forecasts).map(([d,f])=>forecastLabel(d,f)).join(' | ');
     r.products.forEach(([name,unit,y,fields],i)=>{
@@ -388,7 +393,7 @@ function csvReport(orders){
       rows.push([r.order,r.delivery,r.savedAt,r.mode,scheduleLabel(r),name,unit,c.dates[0],r.end,
         y,...counts,r.skipped.includes(name)?'Yes':'No',c.stock,c.demand,c.short,c.exact,c.suggested,c.quantity,daily,
         packSizes[name]?(partial(name,r)?'Partial cases':'Full cases'):'',
-        partial(name,r)&&!r.skipped.includes(name)?equivalent(r,name):'']);
+        partial(name,r)&&!r.skipped.includes(name)?equivalent(r,name):'',...(()=>{const s=historicalCoverage(r,c,y);return [s.mode,s.value,s.extra,s.target,s.reserveUnits,s.percent??'',s.projected]})()]);
     });
   }
   const cell=x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
@@ -410,6 +415,7 @@ function detail(r){
         ${fields.map(([label],k)=>esc(label)+' '+(esc(r.counts[n]?.[k])||'blank')+' ('+money(countYield(r,n,fields,k))+' each)').join(' · ')}<br>
         ${partial(n,r)?'Partial cases · '+packSizes[n]+' '+fields[1][0].toLowerCase()+' per case'+(r.skipped.includes(n)?'':' · '+equivalent(r,n)+' cases on hand')+'<br>':''}
         <small>${c.dates[0]} – ${r.end} · Demand ${money(c.demand)} · On hand ${money(c.stock)}</small>
+        ${r.safety?(()=>{const s=historicalCoverage(r,c,y);return '<div>Safety Stock: '+esc(s.mode)+' · '+s.value+' · Additional coverage '+money(s.extra)+' · Target '+money(s.target)+' · Projected '+money(s.projected)+'</div>'})():''}
         ${c.short?'<div class="warn">Potential '+(b?'pre-thaw':'pre-delivery')+' shortage '+money(c.short)+'</div>':''}</div>`;
     }).join('')}`;
 }
@@ -421,7 +427,7 @@ function compareOrders(){
     ${a.items.map(({name,quantity},j)=>{
       const other=b.items.find(x=>x.name===name).quantity, delta=other-quantity;
       return `<tr><td>${esc(name)} (${a.products[j][1]})</td><td>${quantity}</td><td>${other}</td><td>${delta>0?'+':''}${delta}</td></tr>`;
-    }).join('')}</tbody></table>`;
+    }).join('')}</tbody></table>`+(a.safety||b.safety?'<h3>Sales coverage comparison</h3>'+a.items.map(c=>{const d=b.items.find(x=>x.name===c.name),x=historicalCoverage(a,c,a.products.find(p=>p[0]===c.name)[2]),y=historicalCoverage(b,d,b.products.find(p=>p[0]===c.name)[2]);return '<p>'+esc(c.name)+' · Target A '+money(x.target)+' / B '+money(y.target)+' · Projected A '+money(x.projected)+' / B '+money(y.projected)+'</p>'}).join(''):'');
 }
 function toggleCompare(i,on){
   chosen=on?[...chosen,i]:chosen.filter(j=>j!==i);

@@ -1,0 +1,80 @@
+import {test,expect} from '@playwright/test';
+import {readFile} from 'node:fs/promises';
+
+const button=(p,name)=>p.getByRole('button',{name,exact:true});
+const openHistory=p=>button(p,'Order History').click();
+const saveOrder=p=>button(p,'Save completed order').click();
+const stored=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('fg-order-test-v1')));
+const archive=async p=>(await stored(p)).history??[];
+const handle=(p,accept=true)=>p.once('dialog',d=>accept?d.accept():d.dismiss());
+const file=object=>({name:'orders.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(object))});
+const packet=orders=>({format:'fg-order-test-history-v1',orders});
+async function upload(p,data,selector='#historyFile'){
+  const messages=[];
+  p.on('dialog',async d=>{messages.push(d.message());await d.accept()});
+  await p.locator(selector).setInputFiles(file(data));
+  await expect.poll(()=>messages.length).toBeGreaterThan(0);
+  return messages[0];
+}
+async function download(p,name){
+  const event=p.waitForEvent('download');
+  await button(p,name).click();
+  return readFile(await (await event).path(),'utf8');
+}
+async function prepare(p,order='2026-12-15',qty=3){
+  await p.evaluate(({order,qty})=>{
+    state.order=order;
+    state.mode='tue';
+    state.counts=Object.fromEntries(state.products.map(([n])=>[n,{0:'0'}]));
+    state.final={'Hamburger Buns':String(qty),'Hot Dog Buns':'1'};
+    for(const d of range(order,schedule().e))state.forecasts[d]={sales:'10000'};
+    save();go('Summary');
+  },{order,qty});
+}
+async function two(p){
+  await saveOrder(p);await prepare(p,'2026-12-22',5);await saveOrder(p);await openHistory(p);
+}
+test.beforeEach(async({page:p})=>{await p.goto('/');await prepare(p)});
+
+
+const configure=p=>p.evaluate(()=>{state.safety={enabled:true,preferences:{'Ground Beef':{mode:'percentage',value:5}},overrides:{}};save();go('Safety Stock')});
+test('safety manager exposes all products and persists method selection',async({page:p})=>{
+ await configure(p);
+ await expect(p.getByRole('heading',{name:'Safety Stock Manager'})).toBeVisible();
+ const select=p.locator('#ss-preferences-5');
+ await select.selectOption('fixed');
+ const card=select.locator('xpath=ancestor::article[1]');
+ await card.locator('details').first().locator('input[type=number]').fill('2');
+ await card.locator('details').first().locator('input[type=number]').press('Tab');
+ await expect.poll(async()=>(await stored(p)).safety.preferences['Ground Beef'].value).toBe(2);
+ await p.reload();
+ expect((await stored(p)).safety.preferences['Ground Beef'].mode).toBe('fixed');
+});
+test('safety methods retain values and temporary overrides take priority',async({page:p})=>{
+ await configure(p);
+ await p.evaluate(()=>{safetyEdit('Ground Beef','preferences','fixed',2);safetyEdit('Ground Beef','preferences','percentage',null);safetyEdit('Ground Beef','overrides','target',45000)});
+ expect(await p.evaluate(()=>calc(defaults[5]).safety.target)).toBe(45000);
+ await p.evaluate(()=>safetyClear('Ground Beef'));
+ expect(await p.evaluate(()=>calc(defaults[5]).safety.target)).toBe(42000);
+ await p.evaluate(()=>safetyEdit('Ground Beef','preferences','fixed',null));
+ expect((await stored(p)).safety.preferences['Ground Beef'].value).toBe(2);
+});
+test('safety history preserves original settings and exports coverage',async({page:p})=>{
+ await configure(p);await p.evaluate(()=>go('Summary'));await saveOrder(p);
+ const [r]=await archive(p);expect(r.safety.preferences['Ground Beef'].value).toBe(5);
+ await p.evaluate(()=>{state.safety.preferences['Ground Beef'].value=20;save()});
+ await openHistory(p);await button(p,'View order').click();
+ await expect(p.locator('.recordDetail')).toContainText('Safety Stock: percentage');
+ await expect(p.locator('.recordDetail')).toContainText('$42,000.00');
+ expect(JSON.parse(await download(p,'Export JSON')).orders[0]).toEqual(r);
+ expect(await download(p,'Export CSV')).toContain('Adjusted target USD');
+});
+test('safety backup validates retained values and restores settings',async({page:p})=>{
+ await configure(p);const data=await stored(p);
+ await p.evaluate(()=>{state.safety.enabled=false;save()});
+ await p.evaluate(async data=>{await restore(new File([JSON.stringify(data)],'backup.json',{type:'application/json'}))},data);
+ expect((await stored(p)).safety.enabled).toBe(true);
+ const invalid=structuredClone(data);invalid.safety.preferences['Ground Beef'].values={fixed:-1};
+ await p.evaluate(async data=>{window.alert=()=>{};await restore(new File([JSON.stringify(data)],'backup.json',{type:'application/json'}))},invalid);
+ expect((await stored(p)).safety).toEqual(data.safety);
+});

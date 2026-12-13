@@ -174,3 +174,22 @@ test('backup restores saved planner targets',async({page:p})=>{
  handle(p);await p.evaluate(async data=>restore(new File([JSON.stringify(data)],'backup.json')),data);
  expect((await stored(p)).coverageTargets['0']).toBe(45000);
 });
+
+test('bulk planner targets distinguish bread and standard and filter active products',async({page:p})=>{
+ await configure(p);
+ await p.locator('#coveragePlanner input').first().fill('45000');
+ await p.locator('#coveragePlanner input').nth(1).fill('55000');
+ await p.locator('#ss-bulk-mode').selectOption('target');
+ await p.locator('.ss-bulk-product').nth(0).check();
+ await p.locator('.ss-bulk-product').nth(5).check();
+ handle(p);await button(p,'Apply to selected products').click();
+ const s=(await stored(p)).safety.preferences;
+ expect(s['Hamburger Buns'].value).toBe(55000);expect(s['Ground Beef'].value).toBe(45000);
+ await p.locator('#ss-filter').selectOption('active');
+ await expect(p.locator('.ss-product:visible')).toHaveCount(2);
+ await expect(p.locator('.ss-product:visible').first()).toContainText('Original suggested order');
+ await button(p,'Collapse all').click();
+ await expect(p.locator('.ss-product details[open]')).toHaveCount(0);
+ await button(p,'Expand all').click();
+ await expect(p.locator('.ss-product details[open]')).toHaveCount(28);
+});

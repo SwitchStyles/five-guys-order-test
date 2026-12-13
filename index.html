@@ -122,8 +122,11 @@ function resetSafetyScope(scope){
 }
 function safetyClear(name){delete safetyState().overrides[name];save();render()}
 function safetyBreakdown(c,p){
+ const original=safetyCoverage(c.demand,p[2],c.stock,{mode:'off',value:0});
+ const fmt=x=>p[4]?x.exact.toFixed(2):x.qty;
+ const comparison=c.ready?'<div class="line"><span>Original suggested order</span><span>'+fmt(original)+' '+plural(p[1],2)+'</span></div><div class="line"><span>Adjusted suggested order</span><strong>'+fmt(c.safety)+' '+plural(p[1],2)+'</strong></div>':'';
   const q=p[4]?(valid(state.final[p[0]])&&Number.isInteger(Number(state.final[p[0]]))?Number(state.final[p[0]]):null):c.qty;
-  return '<div class="line"><span>Original forecast</span><span>'+money(c.demand)+'</span></div><div class="line"><span>Additional coverage</span><span>'+money(c.safety.extra)+'</span></div><div class="line"><span>Reserve equivalent</span><span>'+c.safety.reserveUnits.toFixed(2)+' '+plural(p[1],2)+' · '+(c.safety.percent===null?'N/A':c.safety.percent.toFixed(2)+'%')+'</span></div><div class="line"><span>Adjusted coverage target</span><strong>'+money(c.safety.target)+'</strong></div><div class="line"><span>Actual projected coverage</span><strong>'+(!c.ready?'Complete forecasts and inventory':q===null?'Enter final bread quantity':money(c.stock+q*p[2]))+'</strong></div>'
+  return comparison+'<div class="line"><span>Original forecast</span><span>'+money(c.demand)+'</span></div><div class="line"><span>Additional coverage</span><span>'+money(c.safety.extra)+'</span></div><div class="line"><span>Reserve equivalent</span><span>'+c.safety.reserveUnits.toFixed(2)+' '+plural(p[1],2)+' · '+(c.safety.percent===null?'N/A':c.safety.percent.toFixed(2)+'%')+'</span></div><div class="line"><span>Adjusted coverage target</span><strong>'+money(c.safety.target)+'</strong></div><div class="line"><span>Actual projected coverage</span><strong>'+(!c.ready?'Complete forecasts and inventory':q===null?'Enter final bread quantity':money(c.stock+q*p[2]))+'</strong></div>'
 }
 function coverageText(value,base){
  if(!valid(value))return 'Enter a valid nonnegative target.';
@@ -145,25 +148,37 @@ function coveragePreview(input,base,i){
  el.textContent=coverageText(input.value,base)
 }
 function resetCoverageTargets(){delete state.coverageTargets;save();render()}
+function bulkPlannerValue(){
+ const mode=document.getElementById('ss-bulk-mode').value;
+ const input=document.getElementById('ss-bulk-value');
+ if(mode==='target'){input.value='';input.placeholder='Use each product forecast planner target'}
+ else{input.placeholder='0';input.value='0'}
+}
 function safetyBulk(){
  const scope=document.getElementById('ss-bulk-scope').value,mode=document.getElementById('ss-bulk-mode').value,value=document.getElementById('ss-bulk-value').value;
  const selected=[...document.querySelectorAll('.ss-bulk-product:checked')].map(x=>Number(x.value));
  if(!selected.length||(value!==''&&!valid(value))){alert('Select products and enter a nonnegative value.');return}
  if(!confirm('Apply '+mode+' to '+selected.length+' selected products?'))return;
- const s=safetyState();for(const i of selected){const n=defaults[i][0],previous=s[scope][n],values={...previous?.values};if(previous)values[previous.mode]=previous.value;values[mode]=Number(value);s[scope][n]={mode,value:Number(value),values};}
+ const s=safetyState();for(const i of selected){const n=defaults[i][0],previous=s[scope][n],values={...previous?.values};if(previous)values[previous.mode]=previous.value;const p=state.products[i],sc=schedule(),base=sc.ok?sum(range(p[4]?sc.o:add(sc.o,1),sc.e)):0;
+ const planned=state.coverageTargets?.[p[4]?1:0],next=mode==='target'&&value===''?(valid(planned)?Number(planned):base):Number(value);
+ values[mode]=next;s[scope][n]={mode,value:next,values};}
  save();render()
 }
 function safetyBulkPage(){
- return '<section><h2>Bulk configuration</h2><label>Apply to<select id="ss-bulk-scope"><option value="preferences">Permanent preferences</option><option value="overrides">Current order overrides</option></select></label><label>Method<select id="ss-bulk-mode"><option value="off">Off</option><option value="fixed">Fixed Quantity (ordering units)</option><option value="percentage">Percentage</option><option value="target">Target Coverage ($)</option></select></label><label>Value<input id="ss-bulk-value" type="number" min="0" step="0.01" value="0"></label><p><button onclick="document.querySelectorAll(\'.ss-bulk-product\').forEach(x=>x.checked=true)">All</button> <button onclick="document.querySelectorAll(\'.ss-bulk-product\').forEach(x=>x.checked=Number(x.value)>=2)">Standard</button> <button onclick="document.querySelectorAll(\'.ss-bulk-product\').forEach(x=>x.checked=Number(x.value)<2)">Bread</button> <button onclick="document.querySelectorAll(\'.ss-bulk-product\').forEach(x=>x.checked=false)">Clear</button></p>'+defaults.map((p,i)=>'<label><input style="width:auto" class="ss-bulk-product" type="checkbox" value="'+i+'"> '+esc(p[0])+'</label>').join('')+'<button class="primary" onclick="safetyBulk()">Apply to selected products</button></section>'
+ return '<section><h2>Bulk configuration</h2><label>Apply to<select id="ss-bulk-scope"><option value="preferences">Permanent preferences</option><option value="overrides">Current order overrides</option></select></label><label>Method<select id="ss-bulk-mode" onchange="bulkPlannerValue()"><option value="off">Off</option><option value="fixed">Fixed Quantity (ordering units)</option><option value="percentage">Percentage</option><option value="target">Target Coverage ($)</option></select></label><label>Value<input id="ss-bulk-value" type="number" min="0" step="0.01" value="0"></label><p><button onclick="document.querySelectorAll(\'.ss-bulk-product\').forEach(x=>x.checked=true)">All</button> <button onclick="document.querySelectorAll(\'.ss-bulk-product\').forEach(x=>x.checked=Number(x.value)>=2)">Standard</button> <button onclick="document.querySelectorAll(\'.ss-bulk-product\').forEach(x=>x.checked=Number(x.value)<2)">Bread</button> <button onclick="document.querySelectorAll(\'.ss-bulk-product\').forEach(x=>x.checked=false)">Clear</button></p>'+defaults.map((p,i)=>'<label><input style="width:auto" class="ss-bulk-product" type="checkbox" value="'+i+'"> '+esc(p[0])+'</label>').join('')+'<button class="primary" onclick="safetyBulk()">Apply to selected products</button></section>'
 }
+let safetyFilter='all',safetyExpanded=null;
+function filterSafety(value){safetyFilter=value;document.querySelectorAll('.ss-product').forEach(el=>el.hidden=value!=='all'&&el.dataset[value]!=='true')}
+function expandSafety(open){safetyExpanded=open;document.querySelectorAll('.ss-product details').forEach(el=>el.open=open)}
 function safetyPage(){
  const s=state.safety??{enabled:false,preferences:{},overrides:{}};
- return '<section><h2>Safety Stock Manager</h2><label><input style="width:auto" type="checkbox" '+(s.enabled?'checked':'')+' onchange="safetyToggle(this.checked)"> Enable Safety Stock</label><p class="muted">Coverage is estimated sales yield, not purchase cost. Temporary overrides clear when starting a new order.</p><button onclick="resetSafetyScope(\'preferences\')">Reset all permanent preferences</button> <button onclick="resetSafetyScope(\'overrides\')">Clear all temporary overrides</button></section>'+state.products.map(p=>{
+ return '<section><h2>Safety Stock Manager</h2><label><input style="width:auto" type="checkbox" '+(s.enabled?'checked':'')+' onchange="safetyToggle(this.checked)"> Enable Safety Stock</label><p class="muted">Coverage is estimated sales yield, not purchase cost. Temporary overrides clear when starting a new order.</p><button onclick="resetSafetyScope(\'preferences\')">Reset all permanent preferences</button> <button onclick="resetSafetyScope(\'overrides\')">Clear all temporary overrides</button><label>Show products<select id="ss-filter" onchange="filterSafety(this.value)"><option value="all" '+(safetyFilter==='all'?'selected':'')+'>All products</option><option value="active" '+(safetyFilter==='active'?'selected':'')+'>Active Safety Stock</option><option value="override" '+(safetyFilter==='override'?'selected':'')+'>Temporary overrides</option></select></label><button onclick="expandSafety(true)">Expand all</button> <button onclick="expandSafety(false)">Collapse all</button></section>'+state.products.map(p=>{
  const n=p[0],c=calc(p);
- return '<article><h3>'+esc(n)+'</h3><small>'+money(p[2])+' per '+p[1]+' · '+(p[4]?'Bread':'Standard')+' forecast</small>'+['preferences','overrides'].map(scope=>{
+ const active=s.enabled&&c.safety.extra>0,override=!!s.overrides[n];
+ return '<article class="ss-product" data-active="'+active+'" data-override="'+override+'" '+(safetyFilter!=='all'&&!(safetyFilter==='active'?active:override)?'hidden':'')+(active?' style="border-left:4px solid #b91c1c"':'')+'><h3>'+esc(n)+(active?' · Safety Stock active':'')+'</h3><small>'+money(p[2])+' per '+p[1]+' · '+(p[4]?'Bread':'Standard')+' forecast</small>'+['preferences','overrides'].map(scope=>{
  const v=s[scope][n]??{mode:'off',value:0};
  const id='ss-'+scope+'-'+defaults.findIndex(p=>p[0]===n);
- return '<details '+(scope==='preferences'||s.overrides[n]?'open':'')+'><summary>'+(scope==='preferences'?'Permanent preference':'Current order override'+(s.overrides[n]?' (active)':''))+'</summary><label>Method<select id="'+id+'" onchange="safetyEdit(\''+n+'\',\''+scope+'\',this.value,null)">'+[['off','Off'],['fixed','Fixed Quantity'],['percentage','Percentage'],['target','Target Coverage']].map(([k,l])=>'<option value="'+k+'" '+(v.mode===k?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+(v.mode==='off'?'':'<label>'+(v.mode==='fixed'?'Additional '+plural(p[1],2):v.mode==='percentage'?'Additional percentage (%)':'Target coverage ($)')+'<input type="number" min="0" step="0.01" value="'+v.value+'" onchange="safetyEdit(\''+n+'\',\''+scope+'\',document.getElementById(\''+id+'\').value,this.value)"></label>')+(scope==='overrides'?'<button onclick="safetyClear(\''+n+'\')">Use permanent preference</button>':'')+'</details>'
+ return '<details '+((safetyExpanded??(scope==='preferences'||!!s.overrides[n]))?'open':'')+'><summary>'+(scope==='preferences'?'Permanent preference':'Current order override'+(s.overrides[n]?' (active)':''))+'</summary><label>Method<select id="'+id+'" onchange="safetyEdit(\''+n+'\',\''+scope+'\',this.value,null)">'+[['off','Off'],['fixed','Fixed Quantity'],['percentage','Percentage'],['target','Target Coverage']].map(([k,l])=>'<option value="'+k+'" '+(v.mode===k?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+(v.mode==='off'?'':'<label>'+(v.mode==='fixed'?'Additional '+plural(p[1],2):v.mode==='percentage'?'Additional percentage (%)':'Target coverage ($)')+'<input type="number" min="0" step="0.01" value="'+v.value+'" onchange="safetyEdit(\''+n+'\',\''+scope+'\',document.getElementById(\''+id+'\').value,this.value)"></label>')+(scope==='overrides'?'<button onclick="safetyClear(\''+n+'\')">Use permanent preference</button>':'')+'</details>'
  }).join('')+safetyBreakdown(c,p)+'</article>'
  }).join('')
 }

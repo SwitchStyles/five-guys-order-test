@@ -58,6 +58,7 @@ function safetyCoverage(demand,y,stock,config={mode:'off',value:0},enabled=true)
   const target=demand+extra,exact=Math.max(0,target-stock)/y;
   return {mode,extra,target,exact,qty:Math.ceil(Math.max(0,exact-1e-10)),reserveUnits:extra/y,percent:demand>0?extra/demand*100:null};
 }
+function safetyConfig(name){return state.safety?.overrides?.[name]??state.safety?.preferences?.[name]??{mode:'off',value:0}}
 function calc(p){
   let {o,d,e,ok}=schedule();
   let [name,unit,y,fields,bread]=p;
@@ -71,7 +72,7 @@ function calc(p){
   const stock=partial(name)
     ? (amount(0)+amount(1)/packSizes[name])*fields[0][1]
     : fields.reduce((a,f,i)=>a+amount(i)*f[1],0);
-  let demand=sum(dates);let preDates=ok?range(start,add(d,bread?0:-1)):[];let pre=sum(preDates);let safety=safetyCoverage(demand,y,stock);let exact=safety.exact;let ready=ok&&!missing.length&&counted&&y>0&&fields.every(f=>f[1]>0);return {ready,missing,counted,stock,demand,pre,short:Math.max(0,pre-stock),exact,qty:safety.qty,dates}}
+  let demand=sum(dates);let preDates=ok?range(start,add(d,bread?0:-1)):[];let pre=sum(preDates);let safety=safetyCoverage(demand,y,stock,safetyConfig(name),state.safety?.enabled===true);let exact=safety.exact;let ready=ok&&!missing.length&&counted&&y>0&&fields.every(f=>f[1]>0);return {ready,missing,counted,stock,demand,pre,short:Math.max(0,pre-stock),exact,qty:safety.qty,dates,safety}}
 function set(k,v){state[k]=v;save();render()}
 function changeMode(v){let old=schedule();state.mode=v;if(v!=='custom')state.order=next(today(),activeSchedule().o);else{state.delivery=old.d;state.end=old.e}save();render()}
 function resetScheduleDate(){state.order=state.mode==='custom'?today():next(today(),activeSchedule().o);if(state.mode==='custom'){state.delivery=add(state.order,1);state.end=add(state.delivery,4)}save();render()}
@@ -116,7 +117,7 @@ function yieldEdit(i,j,v){if(!valid(v)||Number(v)<=0){alert('Yield must be posit
 function move(i,d){let j=i+d;if(j<0||j>=state.products.length)return;[state.products[i],state.products[j]]=[state.products[j],state.products[i]];save();render()}
 function resetSettings(){if(confirm('Restore original yields and product order?')){state.products=clone(defaults);save();render()}}
 function resetForecasts(){if(confirm("Clear ALL saved sales forecasts and operating statuses, including dates outside this order? Inventory and settings will be kept.")){state.forecasts={};save();render()}}
-function newOrder(){if(confirm('Clear all inventory counts and final bread quantities? Forecasts and settings are kept.')){state.counts={};state.final={};save();render()}}
+function newOrder(){if(confirm('Clear all inventory counts and final bread quantities? Forecasts and settings are kept.')){state.counts={};state.final={};if(state.safety)state.safety.overrides={};save();render()}}
 function reviewSkipped(){let first=skippedProducts()[0];go('Inventory');let card=[...document.querySelectorAll('article')].find(a=>a.querySelector('h3')?.textContent===first);if(card){card.scrollIntoView({block:'center'});card.querySelector('input')?.focus({preventScroll:true})}}
 function skippedProducts(){return state.products.filter(([n,u,y,fields])=>fields.every((f,i)=>{let v=state.counts[n]?.[i];return v==null||v===''})).map(p=>p[0])}
 function copyOrder(confirmed=false,saving=false){
@@ -157,6 +158,10 @@ const numeric=x=>typeof x==='number'&&Number.isFinite(x);
 const entry=x=>numeric(x)||typeof x==='string'&&(x===''||/^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(x)&&Number.isFinite(+x));
 function check(ok){if(!ok)throw Error('Invalid order data')}
 function validateInputs(v){
+  if(v.safety!==undefined){
+    check(isMap(v.safety)&&typeof v.safety.enabled==='boolean');
+    for(const k of ['preferences','overrides'])check(isMap(v.safety[k])&&Object.entries(v.safety[k]).every(([n,c])=>defaults.some(p=>p[0]===n)&&isMap(c)&&['off','fixed','percentage','target'].includes(c.mode)&&numeric(c.value)&&c.value>=0));
+  }
   if(v.partialCases!==undefined){
     check(isMap(v.partialCases)&&Object.entries(v.partialCases).every(([name,value])=>
       Object.hasOwn(packSizes,name)&&value===true));
@@ -197,6 +202,7 @@ function snapshot(savedAt=new Date().toISOString()){
   });
   const record={savedAt,order:o,delivery:d,end:e,mode,schedules,products,counts,final,forecasts,items,skipped:skippedProducts()};
   if(replayingHistory){if(state.partialCases)record.partialCases=state.partialCases;}else record.partialCases=Object.fromEntries(Object.keys(packSizes).map(name=>[name,true]));
+  if(state.safety!==undefined)record.safety=clone(state.safety);
   validateInputs(record);
   return clone(record);
 }
@@ -278,7 +284,7 @@ async function restore(file){
   if(!file)return;
   try{
     const v=JSON.parse(await file.text());
-    check(isMap(v)&&Object.keys(v).every(k=>['schedules','products','mode','order','delivery','end','forecasts','counts','final','dark','history','partialCases'].includes(k)));
+    check(isMap(v)&&Object.keys(v).every(k=>['schedules','products','mode','order','delivery','end','forecasts','counts','final','dark','history','partialCases','safety'].includes(k)));
     if(v.schedules===undefined)v.schedules=clone(defaultSchedules);
     validateInputs(v);
     check(typeof v.dark==='boolean');

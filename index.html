@@ -19,7 +19,7 @@ textarea{width:100%;min-height:12em}
   .recordDetail.hidden{display:block}
   .historyItem{break-inside:avoid}
 }
-</style></head><body><header><h1>FIVE GUYS</h1><strong>MASTER ORDER CALCULATOR — TEST</strong></header><main><nav id="nav"></nav><div id="app"></div><footer>Version 1.2.0 TEST · Local storage · Unofficial store tool</footer></main><script>
+</style></head><body><header><h1>FIVE GUYS</h1><strong>MASTER ORDER CALCULATOR — TEST</strong></header><main><nav id="nav"></nav><div id="app"></div><footer>Version 1.2.1 TEST · Local storage · Unofficial store tool</footer></main><script>
 const defaults=[["Hamburger Buns", "box", 1868, [["Bags", 187], ["Racks", 934]], true], ["Hot Dog Buns", "box", 17161, [["Bags", 2860], ["Racks", 17161]], true], ["Pickles", "case", 13176, [["Jars", 3294]], false], ["Potatoes", "bag", 664, [["Bags", 664]], false], ["Bacon", "case", 4857, [["Cases", 4857]], false], ["Ground Beef", "case", 675, [["Cases", 675]], false], ["Hot Dogs", "case", 35752, [["Cases", 35752], ["Bags", 8938]], false], ["Cheese", "case", 5407, [["Cases", 5407], ["Sleeves", 1352]], false], ["Lettuce", "case", 16234, [["Cases", 16234], ["Heads", 676]], false], ["Jalapeños", "case", 15939, [["Cases", 15939]], false], ["Green Peppers", "case", 22852, [["Cases", 22852]], false], ["Mushrooms", "case", 15308, [["Cases", 15308], ["Bags", 3827]], false], ["Onions", "bag", 14872, [["Bags", 14872]], false], ["Tomatoes", "case", 7334, [["Cases", 7334]], false]];
 const clone=x=>JSON.parse(JSON.stringify(x));
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -45,7 +45,24 @@ function schedule(){let o=state.order,d=state.delivery,e=state.end;if(state.mode
 function range(a,b){let r=[];for(let s=a;s&&s<=b&&r.length<62;s=add(s,1))r.push(s);return r}
 function forecast(s){let f=state.forecasts[s];return f?.status==='closed'?0:valid(f?.sales)?Number(f.sales):null}
 function sum(ds){return ds.reduce((a,d)=>a+(forecast(d)??0),0)}
-function calc(p){let {o,d,e,ok}=schedule();let [name,unit,y,fields,bread]=p;let start=bread?o:add(o,1);let dates=ok?range(start,e):[];let missing=dates.filter(s=>forecast(s)===null);let vals=fields.map((f,i)=>state.counts[name]?.[i]);let decimal=['Jalapeños','Green Peppers','Onions','Tomatoes'].includes(name);let counted=vals.every(v=>v==null||v===''||(valid(v)&&(decimal||Number.isInteger(Number(v)))));let stock=fields.reduce((a,f,i)=>a+(valid(vals[i])?Number(vals[i])*f[1]:0),0);let demand=sum(dates);let preDates=ok?range(start,add(d,bread?0:-1)):[];let pre=sum(preDates);let exact=Math.max(0,demand-stock)/y;let ready=ok&&!missing.length&&counted&&y>0&&fields.every(f=>f[1]>0);return {ready,missing,counted,stock,demand,pre,short:Math.max(0,pre-stock),exact,qty:Math.ceil(Math.max(0,exact-1e-10)),dates}}
+const packSizes=Object.freeze({'Hot Dogs':4,Cheese:4,Lettuce:24,Mushrooms:4});
+const decimalProducts=['Jalapeños','Green Peppers','Onions','Tomatoes'];
+const partial=(name,source=state)=>source.partialCases?.[name]===true;
+const allowsDecimal=(name,index)=>decimalProducts.includes(name)||(index===0&&partial(name));
+function calc(p){
+  let {o,d,e,ok}=schedule();
+  let [name,unit,y,fields,bread]=p;
+  let start=bread?o:add(o,1), dates=ok?range(start,e):[];
+  let missing=dates.filter(s=>forecast(s)===null);
+  const vals=fields.map((f,i)=>state.counts[name]?.[i]);
+  const counted=vals.every((v,i)=>v==null||v===''||(valid(v)&&(allowsDecimal(name,i)||Number.isInteger(Number(v)))));
+  // Legacy orders use independently edited loose yields. In partial mode convert
+  // whole pieces to cases before applying the case yield, with no intermediate rounding.
+  const amount=i=>valid(vals[i])?Number(vals[i]):0;
+  const stock=partial(name)
+    ? (amount(0)+amount(1)/packSizes[name])*fields[0][1]
+    : fields.reduce((a,f,i)=>a+amount(i)*f[1],0);
+  let demand=sum(dates);let preDates=ok?range(start,add(d,bread?0:-1)):[];let pre=sum(preDates);let exact=Math.max(0,demand-stock)/y;let ready=ok&&!missing.length&&counted&&y>0&&fields.every(f=>f[1]>0);return {ready,missing,counted,stock,demand,pre,short:Math.max(0,pre-stock),exact,qty:Math.ceil(Math.max(0,exact-1e-10)),dates}}
 function set(k,v){state[k]=v;save();render()}
 function changeMode(v){let old=schedule();state.mode=v;if(v!=='custom')state.order=next(today(),activeSchedule().o);else{state.delivery=old.d;state.end=old.e}save();render()}
 function resetScheduleDate(){state.order=state.mode==='custom'?today():next(today(),activeSchedule().o);if(state.mode==='custom'){state.delivery=add(state.order,1);state.end=add(state.delivery,4)}save();render()}
@@ -66,6 +83,38 @@ function forecastSales(d,v){state.forecasts[d]={...state.forecasts[d],sales:v};s
 function forecastNext(e){if(e.key!=='Enter')return;e.preventDefault();let fields=[...document.querySelectorAll('.forecast-entry:not(:disabled)')],next=fields[fields.indexOf(e.target)+1];if(next)next.focus();else e.target.blur()}
 function count(n,i,v,el){(state.counts[n]??={})[i]=v;save();let p=state.products.find(p=>p[0]===n),c=calc(p),u=p[1],b=p[4];el.closest('article').querySelector('.inventory-result').innerHTML=inventoryResult(c,u,b)}
 function inventoryResult(c,u,b){return `<small>On-hand yield: ${money(c.stock)}</small>${c.ready?`<div class="result">${b?c.exact.toFixed(2):c.qty} ${plural(u,b?c.exact:c.qty)} suggested</div>${c.short>0?`<p class="warn">Potential ${b?'pre-thaw':'pre-delivery'} shortage: ${money(c.short)} sales coverage</p>`:''}`:'<p class="muted">Check inventory values and required forecasts.</p>'}`}
+function setCounting(name,mode){
+  const cases=state.counts[name]?.[0];
+  if(mode==='full'&&valid(cases)&&!Number.isInteger(Number(cases))){
+    alert('Enter whole cases and loose units before switching to full cases.');
+    render();
+    return;
+  }
+  const choices={...state.partialCases};
+  if(mode==='partial')choices[name]=true;
+  else delete choices[name];
+  if(Object.keys(choices).length)state.partialCases=choices;
+  else delete state.partialCases;
+  save();render();
+}
+function countingControl(p){
+  const [name,,,fields]=p, size=packSizes[name];
+  if(!size)return '';
+  const enabled=partial(name);
+  return `<label>Count ${esc(name)} by
+    <select onchange="setCounting('${name}',this.value)">
+      <option value="full" ${enabled?'':'selected'}>Full cases</option>
+      <option value="partial" ${enabled?'selected':''}>Partial cases</option>
+    </select></label>
+    <small>${size} ${fields[1][0].toLowerCase()} per case. ${enabled?'Loose units use the exact case fraction. Count each unit only once.':'Loose units use their saved yield.'}</small>`;
+}
+function inventoryFields(p){
+  const [name,,,fields]=p;
+  return countingControl(p)+'<div class="grid">'+fields.map(([label],i)=>{
+    const dec=allowsDecimal(name,i);
+    return `<label>${esc(label)}${dec?' (partial allowed)':''}${inventoryInput(name,i,dec)}</label>`;
+  }).join('')+'</div>';
+}
 function inventoryInput(n,i,dec){let v=state.counts[n]?.[i];return `<input class="inventory-entry" type="number" min="0" step="${dec?'0.01':'1'}" inputmode="${dec?'decimal':'numeric'}" enterkeyhint="next" placeholder="0" value="${esc(v)}" oninput="count('${n}',${i},this.value,this)" onkeydown="inventoryNext(event)">`}
 function inventoryNext(e){if(e.key!=='Enter')return;e.preventDefault();let fields=[...document.querySelectorAll('.inventory-entry')],next=fields[fields.indexOf(e.target)+1];if(next)next.focus();else e.target.blur()}
 
@@ -74,7 +123,7 @@ function go(t){tab=t;render();window.scrollTo(0,0)}
 function render(){document.body.classList.toggle('dark',state.dark);document.getElementById('nav').innerHTML=['Schedule','Forecast','Inventory','Summary','Order History','Settings'].map(t=>`<button class="${tab===t?'active':''}" onclick="go('${t}')">${t}</button>`).join('');let s=schedule(),out='';
 if(tab==='Schedule'){out=`<section><h2>Order schedule</h2><label>Schedule<select onchange="changeMode(this.value)">${scheduleOptions()}<option value="custom" ${state.mode==='custom'?'selected':''}>Custom / holiday</option></select></label><label>Order placement date<input type="date" value="${esc(s.o)}" onchange="dateChange(this.value)"></label><p><button onclick="resetScheduleDate()">Reset to current date</button></p>${state.mode==='custom'?`<label>Delivery date<input type="date" value="${esc(s.d)}" onchange="set('delivery',this.value)"></label><label>Last consumption date (inclusive)<input type="date" value="${esc(s.e)}" onchange="set('end',this.value)"></label>`:''}${s.ok?`<div class="line"><span>Delivery</span><strong>${nice(s.d)}</strong></div><div class="line"><span>Standard consumption</span><span>${nice(add(s.o,1))} – ${nice(s.e)}</span></div><div class="line"><span>Bread consumption</span><span>${nice(s.o)} – ${nice(s.e)}</span></div><small>Standard products exclude order-day prep. Bread includes order day. Closed days contribute $0.</small>`:'<p class="warn">Enter valid dates in chronological order, within 60 days.</p>'}<p><button class="primary" onclick="go('Forecast')">Enter forecasts</button></p></section>`}
 if(tab==='Forecast'){out='<section><h2>Daily sales forecasts</h2><p class="muted">Saved by date. Reduced hours require your adjusted forecast.</p><button onclick="resetForecasts()">Reset Forecasts</button>';if(s.ok){for(let d of range(s.o,s.e)){let f=state.forecasts[d]||{};out+=`<article><strong>${nice(d)}</strong><div class="grid"><label>Operating status<select tabindex="-1" onchange="updateForecast('${d}','status',this.value)">${['normal','reduced','closed'].map(v=>`<option value="${v}" ${(f.status||'normal')===v?'selected':''}>${{normal:'Normal hours',reduced:'Reduced hours',closed:'Closed'}[v]}</option>`).join('')}</select></label><label>Sales ($)${f.status==='closed'?'<input disabled value="0">':forecastInput(d,f.sales)}</label></div></article>`}out+=`<p>Standard forecast: <strong id="standardForecast">${money(sum(range(add(s.o,1),s.e)))}</strong><br>Bread forecast: <strong id="breadForecast">${money(sum(range(s.o,s.e)))}</strong></p><button class="primary" onclick="go('Inventory')">Enter inventory</button>`}else out+='<p class="warn">Set a valid schedule first.</p>';out+='</section>'}
-if(tab==='Inventory'){out='<section><h2>Unprepped inventory</h2><p class="muted">Blank inventory fields count as zero. Use Next to move through fields. For bread, count all on-hand bread; for other products, exclude today’s prep. Do not count loose units twice.</p><button onclick="newOrder()">Clear counts / new order</button></section>';for(let p of state.products){let [n,u,y,fields,b]=p,c=calc(p),dec=['Jalapeños','Green Peppers','Onions','Tomatoes'].includes(n);out+=`<article><h3>${esc(n)}</h3><div class="grid">${fields.map((f,i)=>`<label>${esc(f[0])}${dec?' (partial allowed)':''}${inventoryInput(n,i,dec)}</label>`).join('')}</div><div class="inventory-result">${inventoryResult(c,u,b)}</div></article>`}out+='<button class="primary" onclick="go(\'Summary\')">View order summary</button>'}
+if(tab==='Inventory'){out='<section><h2>Unprepped inventory</h2><p class="muted">Blank inventory fields count as zero. Use Next to move through fields. For bread, count all on-hand bread; for other products, exclude today’s prep. Do not count loose units twice.</p><button onclick="newOrder()">Clear counts / new order</button></section>';for(let p of state.products){let [n,u,y,fields,b]=p,c=calc(p);out+=`<article><h3>${esc(n)}</h3>${inventoryFields(p)}<div class="inventory-result">${inventoryResult(c,u,b)}</div></article>`}out+='<button class="primary" onclick="go(\'Summary\')">View order summary</button>'}
 if(tab==='Summary'){out='<section><h2>Order summary</h2><p class="muted">Whole purchasing units for CrunchTime. Bread suggestions are not rounded to whole boxes.</p>';for(let p of state.products){let [n,u,y,f,b]=p,c=calc(p);out+=`<article><h3>${esc(n)}</h3>${c.ready?`<div class="line"><span>Calculated ${plural(u,2)}</span><strong>${c.exact.toFixed(2)}</strong></div>${b?`<label>Final order (whole boxes)${input(state.final[n],`finalQty('${n}',this.value)`)}</label>`:`<div class="result">${c.qty} ${plural(u,c.qty)}</div>`}${c.short>0?`<p class="warn">Potential ${b?'pre-thaw':'pre-delivery'} shortage: ${money(c.short)}. Incoming stock cannot cover earlier demand.</p>`:''}`:`<p class="warn">${!s.ok?'Invalid schedule. ':''}${!c.counted?'Inventory incomplete or invalid. ':''}${c.missing.length?'Missing forecasts: '+c.missing.map(nice).join(', '):''}</p>`}</article>`}out+=`<button class="primary" onclick="copyOrder()">Copy completed order</button> <button onclick="copyOrder(false,true)">Save completed order</button><div id="copyStatus" aria-live="polite"></div></section>`}
 if(tab==='Order History')out=historyPage();
 if(tab==='Settings'){out=`<section><h2>Settings</h2><button onclick="set('dark',!state.dark)">${state.dark?'Switch to light mode':'Switch to dark mode'}</button><p><button onclick="backup()">Export backup</button> <button onclick="document.getElementById('restore').click()">Import backup</button><input class="hidden" id="restore" type="file" accept=".json" onchange="restore(this.files[0])"></p><p class="muted">Yields are independently editable to preserve the verified sheet values. For single-unit inventory matching the order unit, changing either yield updates both; pickle case yield is four times jar yield.</p></section>`;out+=scheduleSettings();state.products.forEach((p,i)=>{out+=`<article><h3>${esc(p[0])}</h3><div class="grid"><label>Order yield ($/${p[1]})${input(p[2],`yieldEdit(${i},-1,this.value)`,'0.01')}</label>${p[3].map((f,j)=>`<label>${esc(f[0])} yield ($)${input(f[1],`yieldEdit(${i},${j},this.value)`,'0.01')}</label>`).join('')}</div><button ${i===0?'disabled':''} onclick="move(${i},-1)">↑ Move up</button> <button ${i===state.products.length-1?'disabled':''} onclick="move(${i},1)">↓ Move down</button></article>`});out+='<button onclick="resetSettings()">Restore default yields and order</button>'}
@@ -124,6 +173,10 @@ const numeric=x=>typeof x==='number'&&Number.isFinite(x);
 const entry=x=>numeric(x)||typeof x==='string'&&(x===''||/^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(x)&&Number.isFinite(+x));
 function check(ok){if(!ok)throw Error('Invalid order data')}
 function validateInputs(v){
+  if(v.partialCases!==undefined){
+    check(isMap(v.partialCases)&&Object.entries(v.partialCases).every(([name,value])=>
+      Object.hasOwn(packSizes,name)&&value===true));
+  }
   check(validSchedules(v.schedules)&&v.schedules.every(s=>Object.keys(s).length===3));
   check(v.mode==='custom'||v.schedules.some(s=>s.id===v.mode));
   check(validDate(v.order)&&[v.delivery,v.end].every(x=>x===''||validDate(x)));
@@ -159,6 +212,7 @@ function snapshot(savedAt=new Date().toISOString()){
       suggested:p[4]?c.exact:c.qty,exact:c.exact,quantity};
   });
   const record={savedAt,order:o,delivery:d,end:e,mode,schedules,products,counts,final,forecasts,items,skipped:skippedProducts()};
+  if(state.partialCases)record.partialCases=state.partialCases;
   validateInputs(record);
   return clone(record);
 }
@@ -239,7 +293,7 @@ async function restore(file){
   if(!file)return;
   try{
     const v=JSON.parse(await file.text());
-    check(isMap(v)&&Object.keys(v).every(k=>['schedules','products','mode','order','delivery','end','forecasts','counts','final','dark','history'].includes(k)));
+    check(isMap(v)&&Object.keys(v).every(k=>['schedules','products','mode','order','delivery','end','forecasts','counts','final','dark','history','partialCases'].includes(k)));
     if(v.schedules===undefined)v.schedules=clone(defaultSchedules);
     validateInputs(v);
     check(typeof v.dark==='boolean');
@@ -274,18 +328,27 @@ function forecastLabel(date,f){
 function scheduleLabel(r){
   return r.schedules.map(s=>(s.id===r.mode?'Active ':'')+weekdays[s.o]+' → '+weekdays[s.d]).join(', ');
 }
+function countYield(r,name,fields,index){
+  return index===1&&partial(name,r)?fields[0][1]/packSizes[name]:fields[index][1];
+}
+function equivalent(r,name){
+  const counts=r.counts[name];
+  return Number(counts?.[0]||0)+Number(counts?.[1]||0)/packSizes[name];
+}
 function csvReport(orders){
   const rows=[['Order','Delivery','Saved UTC','Mode','Schedules','Product','Unit','Consumption start','Through',
-    'Order yield USD','Count unit','Count','Count yield USD','Second unit','Second count','Second yield USD','Skipped','Stock USD','Forecast USD','Shortage USD','Exact','Suggested','Final','Daily forecasts']];
+    'Order yield USD','Count unit','Count','Count yield USD','Second unit','Second count','Second yield USD','Skipped','Stock USD','Forecast USD','Shortage USD','Exact','Suggested','Final','Daily forecasts','Counting mode','Case equivalent']];
   for(const r of orders){
     const daily=Object.entries(r.forecasts).map(([d,f])=>forecastLabel(d,f)).join(' | ');
     r.products.forEach(([name,unit,y,fields],i)=>{
       const c=r.items[i];
       // One product per row so spreadsheet totals cannot double-count multi-unit inventory.
-      const counts=fields.flatMap(([label,value],j)=>[label,r.counts[name]?.[j]??'',value]);
+      const counts=fields.flatMap(([label],j)=>[label,r.counts[name]?.[j]??'',countYield(r,name,fields,j)]);
       if(fields.length===1)counts.push('','','');
       rows.push([r.order,r.delivery,r.savedAt,r.mode,scheduleLabel(r),name,unit,c.dates[0],r.end,
-        y,...counts,r.skipped.includes(name)?'Yes':'No',c.stock,c.demand,c.short,c.exact,c.suggested,c.quantity,daily]);
+        y,...counts,r.skipped.includes(name)?'Yes':'No',c.stock,c.demand,c.short,c.exact,c.suggested,c.quantity,daily,
+        packSizes[name]?(partial(name,r)?'Partial cases':'Full cases'):'',
+        partial(name,r)&&!r.skipped.includes(name)?equivalent(r,name):'']);
     });
   }
   const cell=x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
@@ -304,7 +367,8 @@ function detail(r){
       const c=r.items[j];
       return `<div class="historyItem"><div class="line"><b>${esc(n)}</b><strong>${c.quantity} ${plural(u,c.quantity)}</strong></div>
         Suggested ${b?c.suggested.toFixed(2):c.suggested} · ${money(y)} per ${u}<br>
-        ${fields.map(([label,value],k)=>esc(label)+' '+(esc(r.counts[n]?.[k])||'blank')+' ('+money(value)+' each)').join(' · ')}<br>
+        ${fields.map(([label],k)=>esc(label)+' '+(esc(r.counts[n]?.[k])||'blank')+' ('+money(countYield(r,n,fields,k))+' each)').join(' · ')}<br>
+        ${partial(n,r)?'Partial cases · '+packSizes[n]+' '+fields[1][0].toLowerCase()+' per case'+(r.skipped.includes(n)?'':' · '+equivalent(r,n)+' cases on hand')+'<br>':''}
         <small>${c.dates[0]} – ${r.end} · Demand ${money(c.demand)} · On hand ${money(c.stock)}</small>
         ${c.short?'<div class="warn">Potential '+(b?'pre-thaw':'pre-delivery')+' shortage '+money(c.short)+'</div>':''}</div>`;
     }).join('')}`;

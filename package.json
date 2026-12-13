@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  },
+  "scripts": {
+    "test": "node --test tests/unit.test.mjs",
+    "test:browser": "playwright test"
+  }
+}

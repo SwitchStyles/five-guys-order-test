@@ -19,7 +19,7 @@ textarea{width:100%;min-height:12em}
   .recordDetail.hidden{display:block}
   .historyItem{break-inside:avoid}
 }
-</style></head><body><header><h1>FIVE GUYS</h1><strong>MASTER ORDER CALCULATOR — TEST</strong></header><main><nav id="nav"></nav><div id="app"></div><footer>Version 1.2.1 TEST · Local storage · Unofficial store tool</footer></main><script>
+</style></head><body><header><h1>FIVE GUYS</h1><strong>MASTER ORDER CALCULATOR — TEST</strong></header><main><nav id="nav"></nav><div id="app"></div><footer>Version 1.2.2 TEST · Local storage · Unofficial store tool</footer></main><script>
 const defaults=[["Hamburger Buns", "box", 1868, [["Bags", 187], ["Racks", 934]], true], ["Hot Dog Buns", "box", 17161, [["Bags", 2860], ["Racks", 17161]], true], ["Pickles", "case", 13176, [["Jars", 3294]], false], ["Potatoes", "bag", 664, [["Bags", 664]], false], ["Bacon", "case", 4857, [["Cases", 4857]], false], ["Ground Beef", "case", 675, [["Cases", 675]], false], ["Hot Dogs", "case", 35752, [["Cases", 35752], ["Bags", 8938]], false], ["Cheese", "case", 5407, [["Cases", 5407], ["Sleeves", 1352]], false], ["Lettuce", "case", 16234, [["Cases", 16234], ["Heads", 676]], false], ["Jalapeños", "case", 15939, [["Cases", 15939]], false], ["Green Peppers", "case", 22852, [["Cases", 22852]], false], ["Mushrooms", "case", 15308, [["Cases", 15308], ["Bags", 3827]], false], ["Onions", "bag", 14872, [["Bags", 14872]], false], ["Tomatoes", "case", 7334, [["Cases", 7334]], false]];
 const clone=x=>JSON.parse(JSON.stringify(x));
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -47,7 +47,8 @@ function forecast(s){let f=state.forecasts[s];return f?.status==='closed'?0:vali
 function sum(ds){return ds.reduce((a,d)=>a+(forecast(d)??0),0)}
 const packSizes=Object.freeze({'Hot Dogs':4,Cheese:4,Lettuce:24,Mushrooms:4});
 const decimalProducts=['Jalapeños','Green Peppers','Onions','Tomatoes'];
-const partial=(name,source=state)=>source.partialCases?.[name]===true;
+let replayingHistory=false;
+const partial=(name,source=state)=>Object.hasOwn(packSizes,name)&&(source===state&&!replayingHistory||source.partialCases?.[name]===true);
 const allowsDecimal=(name,index)=>decimalProducts.includes(name)||(index===0&&partial(name));
 function calc(p){
   let {o,d,e,ok}=schedule();
@@ -83,34 +84,9 @@ function forecastSales(d,v){state.forecasts[d]={...state.forecasts[d],sales:v};s
 function forecastNext(e){if(e.key!=='Enter')return;e.preventDefault();let fields=[...document.querySelectorAll('.forecast-entry:not(:disabled)')],next=fields[fields.indexOf(e.target)+1];if(next)next.focus();else e.target.blur()}
 function count(n,i,v,el){(state.counts[n]??={})[i]=v;save();let p=state.products.find(p=>p[0]===n),c=calc(p),u=p[1],b=p[4];el.closest('article').querySelector('.inventory-result').innerHTML=inventoryResult(c,u,b)}
 function inventoryResult(c,u,b){return `<small>On-hand yield: ${money(c.stock)}</small>${c.ready?`<div class="result">${b?c.exact.toFixed(2):c.qty} ${plural(u,b?c.exact:c.qty)} suggested</div>${c.short>0?`<p class="warn">Potential ${b?'pre-thaw':'pre-delivery'} shortage: ${money(c.short)} sales coverage</p>`:''}`:'<p class="muted">Check inventory values and required forecasts.</p>'}`}
-function setCounting(name,mode){
-  const cases=state.counts[name]?.[0];
-  if(mode==='full'&&valid(cases)&&!Number.isInteger(Number(cases))){
-    alert('Enter whole cases and loose units before switching to full cases.');
-    render();
-    return;
-  }
-  const choices={...state.partialCases};
-  if(mode==='partial')choices[name]=true;
-  else delete choices[name];
-  if(Object.keys(choices).length)state.partialCases=choices;
-  else delete state.partialCases;
-  save();render();
-}
-function countingControl(p){
-  const [name,,,fields]=p, size=packSizes[name];
-  if(!size)return '';
-  const enabled=partial(name);
-  return `<label>Count ${esc(name)} by
-    <select onchange="setCounting('${name}',this.value)">
-      <option value="full" ${enabled?'':'selected'}>Full cases</option>
-      <option value="partial" ${enabled?'selected':''}>Partial cases</option>
-    </select></label>
-    <small>${size} ${fields[1][0].toLowerCase()} per case. ${enabled?'Loose units use the exact case fraction. Count each unit only once.':'Loose units use their saved yield.'}</small>`;
-}
 function inventoryFields(p){
   const [name,,,fields]=p;
-  return countingControl(p)+'<div class="grid">'+fields.map(([label],i)=>{
+  return '<div class="grid">'+fields.map(([label],i)=>{
     const dec=allowsDecimal(name,i);
     return `<label>${esc(label)}${dec?' (partial allowed)':''}${inventoryInput(name,i,dec)}</label>`;
   }).join('')+'</div>';
@@ -212,7 +188,7 @@ function snapshot(savedAt=new Date().toISOString()){
       suggested:p[4]?c.exact:c.qty,exact:c.exact,quantity};
   });
   const record={savedAt,order:o,delivery:d,end:e,mode,schedules,products,counts,final,forecasts,items,skipped:skippedProducts()};
-  if(state.partialCases)record.partialCases=state.partialCases;
+  if(replayingHistory){if(state.partialCases)record.partialCases=state.partialCases;}else record.partialCases=Object.fromEntries(Object.keys(packSizes).map(name=>[name,true]));
   validateInputs(record);
   return clone(record);
 }
@@ -234,9 +210,9 @@ function validateRecord(r){
   // Synchronous replay against detached inputs catches inconsistent quantities and dates.
   const active=state;
   try{
-    state=r;
+    state=r;replayingHistory=true;
     check(canonical(snapshot(r.savedAt))===canonical(r));
-  }finally{state=active}
+  }finally{state=active;replayingHistory=false}
 }
 function mergeHistory(existing,incoming){
   check(Array.isArray(incoming));
@@ -254,6 +230,7 @@ function freezeHistory(value){
     Object.freeze(value);
   }
 }
+delete state.partialCases;
 freezeHistory(state.history);
 // Commit only after a successful single-key write, including on quota errors.
 function commitData(next){
@@ -299,6 +276,7 @@ async function restore(file){
     check(typeof v.dark==='boolean');
     const hasHistory=v.history!==undefined;
     v.history=hasHistory?mergeHistory([],v.history):records();
+    delete v.partialCases;
     if(confirm('Replace saved app data with this backup? '+(hasHistory?'History will be replaced.':'Existing history will be kept.'))&&commitData(v)){
       draftSchedules=null;resetFilters();render();
     }

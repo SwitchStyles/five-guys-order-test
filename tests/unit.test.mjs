@@ -24,3 +24,8 @@ test('partial counts accepted',()=>{const r=setup();r("state.counts.Onions={0:0.
 test('four pickle jars equal case',()=>{const r=setup();r("state.counts.Pickles={0:4}");assert.equal(r('calc(defaults[2]).stock'),13176)});
 test('stock exceeds demand',()=>{const r=setup();r("state.counts.Pickles={0:100}");assert.equal(r('calc(defaults[2]).qty'),0)});
 test('deliberate rounding regression detected',()=>{const r=setup(source.replace('Math.ceil(Math.max(0,exact-1e-10))','Math.floor(Math.max(0,exact-1e-10))'));assert.throws(()=>assert.equal(r('calc(defaults[2]).qty'),4))});
+
+test('leap day and month rollover',()=>{const r=setup();assert.equal(r("add('2028-02-28',1)"),'2028-02-29');assert.equal(r("add('2028-02-29',1)"),'2028-03-01')});
+test('exact case demand and just above case demand',()=>{const r=setup();r("for(const d of range('2026-12-16','2026-12-19'))state.forecasts[d]={sales:3294}");assert.equal(r('calc(defaults[2]).qty'),1);r("state.forecasts['2026-12-16'].sales+=1");assert.equal(r('calc(defaults[2]).qty'),2)});
+test('invalid end date and zero demand',()=>{const r=setup();r("Object.assign(state,{mode:'custom',delivery:'2026-12-16',end:'2026-12-15'})");assert.equal(r('calc(defaults[2]).ready'),false);r("state.mode='tue';for(const d of range('2026-12-15','2026-12-19'))state.forecasts[d]={sales:0}");assert.equal(r('calc(defaults[2]).qty'),0)});
+test('schedule validation rejects excess schedules',()=>{const r=setup();assert.equal(r("validSchedules([{id:'a',o:1,d:2},{id:'b',o:2,d:3},{id:'c',o:3,d:4},{id:'d',o:4,d:5}])"),false)});

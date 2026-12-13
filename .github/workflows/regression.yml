@@ -5,21 +5,26 @@ permissions:
 jobs:
   regression:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - run: node --test tests/unit.test.mjs
+      - name: Node regression tests
+        run: |
+          set -o pipefail
+          node --test tests/unit.test.mjs | tee node-test-report.txt
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium firefox
       - run: npx playwright test
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: browser-test-report
+          name: regression-test-report
           path: |
+            node-test-report.txt
+            package-lock.json
             playwright-report/
             test-results/
-          if-no-files-found: ignore
+          if-no-files-found: warn

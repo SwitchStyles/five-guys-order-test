@@ -111,7 +111,8 @@ function safetyEdit(name,scope,mode,value){
   if(!['preferences','overrides'].includes(scope)||!defaults.some(p=>p[0]===name)||!['off','fixed','percentage','target'].includes(mode)||(value!==null&&!valid(value))){alert('Enter a nonnegative safety stock value.');render();return}
   const map=safetyState()[scope],previous=map[name],values={...previous?.values};
   if(previous)values[previous.mode]=previous.value;
-  const next=value===null?(values[mode]??0):Number(value);
+  const product=state.products.find(p=>p[0]===name),target=state.coverageTargets?.[product[4]?1:0];
+  const next=value===null?(mode==='target'&&valid(target)?Number(target):(values[mode]??0)):Number(value);
   values[mode]=next;map[name]={mode,value:next,values};save();render()
 }
 function safetyClear(name){delete safetyState().overrides[name];save();render()}

@@ -122,3 +122,19 @@ test('desired coverage survives tab navigation, forecast edits and reload',async
  await button(p,'Reset desired coverage').click();
  await expect(planner.locator('input').first()).toHaveValue('42000');
 });
+
+test('target coverage selection inherits the matching planner target',async({page:p})=>{
+ await button(p,'Forecast').click();
+ const planner=p.locator('#coveragePlanner');
+ await planner.locator('input').first().fill('45000');
+ await planner.locator('input').nth(1).fill('55000');
+ await button(p,'Safety Stock').click();
+ await p.locator('#ss-preferences-5').selectOption('target');
+ await p.locator('#ss-preferences-0').selectOption('target');
+ expect((await stored(p)).safety.preferences['Ground Beef'].value).toBe(45000);
+ expect((await stored(p)).safety.preferences['Hamburger Buns'].value).toBe(55000);
+ await p.evaluate(()=>safetyEdit('Ground Beef','overrides','target',null));
+ expect((await stored(p)).safety.overrides['Ground Beef'].value).toBe(45000);
+ await p.evaluate(()=>safetyEdit('Ground Beef','overrides','target',47000));
+ expect((await stored(p)).safety.overrides['Ground Beef'].value).toBe(47000);
+});

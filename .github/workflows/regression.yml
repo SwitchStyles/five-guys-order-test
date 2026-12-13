@@ -11,19 +11,37 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
+          cache: npm
       - name: Node regression tests
         run: |
           set -o pipefail
-          node --test tests/unit.test.mjs | tee node-test-report.txt
-      - run: npm install --no-audit --no-fund
-      - run: npx playwright install chromium firefox
-      - run: npx playwright test
-      - uses: actions/upload-artifact@v4
+          node --test --test-reporter=tap --test-reporter-destination=node-test-report.txt --test-reporter=spec --test-reporter-destination=stdout tests/unit.test.mjs
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install browsers
+        run: npx playwright install chromium firefox
+      - name: Browser regression tests
+        run: npx playwright test
+      - name: Write diagnostic summary
+        if: always()
+        run: |
+          echo '## Regression diagnostics' >> "$GITHUB_STEP_SUMMARY"
+          echo "Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo "Branch: $GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f node-test-report.txt ]; then
+            echo '### Node.js results' >> "$GITHUB_STEP_SUMMARY"
+            grep -E '^# (tests|pass|fail|skipped|cancelled) ' node-test-report.txt >> "$GITHUB_STEP_SUMMARY" || true
+          fi
+          if [ -f browser-results.json ]; then
+            node -e 'const s=require("./browser-results.json").stats; console.log("### Browser results\\n"+JSON.stringify(s))' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: regression-test-report
           path: |
             node-test-report.txt
+            browser-results.json
             package-lock.json
             playwright-report/
             test-results/

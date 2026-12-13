@@ -138,3 +138,16 @@ test('target coverage selection inherits the matching planner target',async({pag
  await p.evaluate(()=>safetyEdit('Ground Beef','overrides','target',47000));
  expect((await stored(p)).safety.overrides['Ground Beef'].value).toBe(47000);
 });
+
+test('blank safety stock values mean zero additional coverage without errors',async({page:p})=>{
+ await configure(p);
+ for(const mode of ['percentage','fixed','target']){
+  await p.locator('#ss-preferences-5').selectOption(mode);
+  const field=p.locator('#ss-preferences-5').locator('xpath=../..').locator('input[type=number]');
+  await field.fill('5');await field.press('Tab');
+  await field.fill('');await field.press('Tab');
+  const s=(await stored(p)).safety.preferences['Ground Beef'];
+  expect(s.mode).toBe(mode);expect(s.value).toBe(0);
+  expect(await p.evaluate(()=>calc(state.products[5]).safety.extra)).toBe(0);
+ }
+});

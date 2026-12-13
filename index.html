@@ -108,7 +108,7 @@ function go(t){tab=t;render();window.scrollTo(0,0)}
 function safetyState(){return state.safety??={enabled:false,preferences:{},overrides:{}}}
 function safetyToggle(on){safetyState().enabled=on;save();render()}
 function safetyEdit(name,scope,mode,value){
-  if(!['preferences','overrides'].includes(scope)||!defaults.some(p=>p[0]===name)||!['off','fixed','percentage','target'].includes(mode)||(value!==null&&!valid(value))){alert('Enter a nonnegative safety stock value.');render();return}
+  if(!['preferences','overrides'].includes(scope)||!defaults.some(p=>p[0]===name)||!['off','fixed','percentage','target'].includes(mode)||(value!==null&&value!==''&&!valid(value))){alert('Enter a nonnegative safety stock value.');render();return}
   const map=safetyState()[scope],previous=map[name],values={...previous?.values};
   if(previous)values[previous.mode]=previous.value;
   const product=state.products.find(p=>p[0]===name),target=state.coverageTargets?.[product[4]?1:0];
@@ -143,7 +143,7 @@ function resetCoverageTargets(){delete state.coverageTargets;save();render()}
 function safetyBulk(){
  const scope=document.getElementById('ss-bulk-scope').value,mode=document.getElementById('ss-bulk-mode').value,value=document.getElementById('ss-bulk-value').value;
  const selected=[...document.querySelectorAll('.ss-bulk-product:checked')].map(x=>Number(x.value));
- if(!selected.length||!valid(value)){alert('Select products and enter a nonnegative value.');return}
+ if(!selected.length||(value!==''&&!valid(value))){alert('Select products and enter a nonnegative value.');return}
  if(!confirm('Apply '+mode+' to '+selected.length+' selected products?'))return;
  const s=safetyState();for(const i of selected){const n=defaults[i][0],previous=s[scope][n],values={...previous?.values};if(previous)values[previous.mode]=previous.value;values[mode]=Number(value);s[scope][n]={mode,value:Number(value),values};}
  save();render()

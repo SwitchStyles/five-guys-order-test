@@ -151,3 +151,26 @@ test('blank safety stock values mean zero additional coverage without errors',as
   expect(await p.evaluate(()=>calc(state.products[5]).safety.extra)).toBe(0);
  }
 });
+
+test('reset safety scopes independently with confirmation',async({page:p})=>{
+ await configure(p);
+ await p.evaluate(()=>safetyEdit('Ground Beef','overrides','fixed',2));
+ p.once('dialog',d=>d.dismiss());
+ await button(p,'Reset all permanent preferences').click();
+ expect((await stored(p)).safety.preferences['Ground Beef'].value).toBe(5);
+ handle(p);await button(p,'Reset all permanent preferences').click();
+ let s=(await stored(p)).safety;
+ expect(s.preferences).toEqual({});expect(s.overrides['Ground Beef'].value).toBe(2);
+ await p.evaluate(()=>safetyEdit('Ground Beef','preferences','percentage',5));
+ handle(p);await button(p,'Clear all temporary overrides').click();
+ s=(await stored(p)).safety;
+ expect(s.overrides).toEqual({});expect(s.preferences['Ground Beef'].value).toBe(5);
+});
+test('backup restores saved planner targets',async({page:p})=>{
+ await button(p,'Forecast').click();
+ await p.locator('#coveragePlanner input').first().fill('45000');
+ const data=await stored(p);
+ await p.evaluate(()=>resetCoverageTargets());
+ handle(p);await p.evaluate(async data=>restore(new File([JSON.stringify(data)],'backup.json')),data);
+ expect((await stored(p)).coverageTargets['0']).toBe(45000);
+});

@@ -115,6 +115,11 @@ function safetyEdit(name,scope,mode,value){
   const next=value===null?(mode==='target'&&valid(target)?Number(target):(values[mode]??0)):Number(value);
   values[mode]=next;map[name]={mode,value:next,values};save();render()
 }
+function resetSafetyScope(scope){
+ if(!['preferences','overrides'].includes(scope))return;
+ const message=scope==='preferences'?'Are you sure you want to reset all permanent Safety Stock preferences? Temporary overrides will be kept.':'Are you sure you want to clear all temporary Safety Stock overrides? Permanent preferences will be kept.';
+ if(confirm(message)){safetyState()[scope]={};save();render()}
+}
 function safetyClear(name){delete safetyState().overrides[name];save();render()}
 function safetyBreakdown(c,p){
   const q=p[4]?(valid(state.final[p[0]])&&Number.isInteger(Number(state.final[p[0]]))?Number(state.final[p[0]]):null):c.qty;
@@ -153,7 +158,7 @@ function safetyBulkPage(){
 }
 function safetyPage(){
  const s=state.safety??{enabled:false,preferences:{},overrides:{}};
- return '<section><h2>Safety Stock Manager</h2><label><input style="width:auto" type="checkbox" '+(s.enabled?'checked':'')+' onchange="safetyToggle(this.checked)"> Enable Safety Stock</label><p class="muted">Coverage is estimated sales yield, not purchase cost. Temporary overrides clear when starting a new order.</p></section>'+state.products.map(p=>{
+ return '<section><h2>Safety Stock Manager</h2><label><input style="width:auto" type="checkbox" '+(s.enabled?'checked':'')+' onchange="safetyToggle(this.checked)"> Enable Safety Stock</label><p class="muted">Coverage is estimated sales yield, not purchase cost. Temporary overrides clear when starting a new order.</p><button onclick="resetSafetyScope(\'preferences\')">Reset all permanent preferences</button> <button onclick="resetSafetyScope(\'overrides\')">Clear all temporary overrides</button></section>'+state.products.map(p=>{
  const n=p[0],c=calc(p);
  return '<article><h3>'+esc(n)+'</h3><small>'+money(p[2])+' per '+p[1]+' · '+(p[4]?'Bread':'Standard')+' forecast</small>'+['preferences','overrides'].map(scope=>{
  const v=s[scope][n]??{mode:'off',value:0};
@@ -342,8 +347,9 @@ async function restore(file){
   if(!file)return;
   try{
     const v=JSON.parse(await file.text());
-    check(isMap(v)&&Object.keys(v).every(k=>['schedules','products','mode','order','delivery','end','forecasts','counts','final','dark','history','partialCases','safety'].includes(k)));
+    check(isMap(v)&&Object.keys(v).every(k=>['schedules','products','mode','order','delivery','end','forecasts','counts','final','dark','history','partialCases','safety','coverageTargets'].includes(k)));
     if(v.schedules===undefined)v.schedules=clone(defaultSchedules);
+    if(v.coverageTargets!==undefined)check(isMap(v.coverageTargets)&&Object.entries(v.coverageTargets).every(([k,x])=>['0','1'].includes(k)&&numeric(x)&&x>=0));
     validateInputs(v);
     check(typeof v.dark==='boolean');
     const hasHistory=v.history!==undefined;

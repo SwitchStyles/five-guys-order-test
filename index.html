@@ -71,7 +71,7 @@ function calc(p){
   const stock=partial(name)
     ? (amount(0)+amount(1)/packSizes[name])*fields[0][1]
     : fields.reduce((a,f,i)=>a+amount(i)*f[1],0);
-  let demand=sum(dates);let preDates=ok?range(start,add(d,bread?0:-1)):[];let pre=sum(preDates);let safety=safetyCoverage(demand,y,stock);let exact=safety.exact;let ready=ok&&!missing.length&&counted&&y>0&&fields.every(f=>f[1]>0);return {ready,missing,counted,stock,demand,pre,short:Math.max(0,pre-stock),exact,qty:Math.ceil(Math.max(0,exact-1e-10)),dates}}
+  let demand=sum(dates);let preDates=ok?range(start,add(d,bread?0:-1)):[];let pre=sum(preDates);let safety=safetyCoverage(demand,y,stock);let exact=safety.exact;let ready=ok&&!missing.length&&counted&&y>0&&fields.every(f=>f[1]>0);return {ready,missing,counted,stock,demand,pre,short:Math.max(0,pre-stock),exact,qty:safety.qty,dates}}
 function set(k,v){state[k]=v;save();render()}
 function changeMode(v){let old=schedule();state.mode=v;if(v!=='custom')state.order=next(today(),activeSchedule().o);else{state.delivery=old.d;state.end=old.e}save();render()}
 function resetScheduleDate(){state.order=state.mode==='custom'?today():next(today(),activeSchedule().o);if(state.mode==='custom'){state.delivery=add(state.order,1);state.end=add(state.delivery,4)}save();render()}

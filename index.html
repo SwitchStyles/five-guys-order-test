@@ -89,7 +89,7 @@ function restoreSchedules(){if(confirm('Restore Tuesday/Wednesday and Friday/Sat
 function input(v,handler,step='1'){return `<input type="number" min="0" step="${step}" inputmode="decimal" value="${esc(v)}" onchange="${handler}">`}
 function updateForecast(d,k,v){state.forecasts[d]={...state.forecasts[d],[k]:v};save();render()}
 function forecastInput(d,v){return `<input class="forecast-entry" type="number" min="0" step="0.01" inputmode="decimal" enterkeyhint="next" value="${esc(v)}" oninput="forecastSales('${d}',this.value)" onkeydown="forecastNext(event)">`}
-function forecastSales(d,v){state.forecasts[d]={...state.forecasts[d],sales:v};save();let s=schedule();document.getElementById('standardForecast').textContent=money(sum(range(add(s.o,1),s.e)));document.getElementById('breadForecast').textContent=money(sum(range(s.o,s.e)))}
+function forecastSales(d,v){state.forecasts[d]={...state.forecasts[d],sales:v};save();let s=schedule();document.getElementById('standardForecast').textContent=money(sum(range(add(s.o,1),s.e)));document.getElementById('breadForecast').textContent=money(sum(range(s.o,s.e)));const planner=document.getElementById('coveragePlanner');if(planner)planner.outerHTML=coveragePlanner()}
 function forecastNext(e){if(e.key!=='Enter')return;e.preventDefault();let fields=[...document.querySelectorAll('.forecast-entry:not(:disabled)')],next=fields[fields.indexOf(e.target)+1];if(next)next.focus();else e.target.blur()}
 function count(n,i,v,el){(state.counts[n]??={})[i]=v;save();let p=state.products.find(p=>p[0]===n),c=calc(p),u=p[1],b=p[4];el.closest('article').querySelector('.inventory-result').innerHTML=inventoryResult(c,u,b)}
 function inventoryResult(c,u,b){return `<small>On-hand yield: ${money(c.stock)}</small>${c.ready?`<div class="result">${b?c.exact.toFixed(2):c.qty} ${plural(u,b?c.exact:c.qty)} suggested</div>${c.short>0?`<p class="warn">Potential ${b?'pre-thaw':'pre-delivery'} shortage: ${money(c.short)} sales coverage</p>`:''}`:'<p class="muted">Check inventory values and required forecasts.</p>'}`}
@@ -122,7 +122,7 @@ function safetyBreakdown(c,p){
 function coveragePlanner(){
  const s=schedule();if(!s.ok)return '';
  const groups=[['Standard',sum(range(add(s.o,1),s.e))],['Bread',sum(range(s.o,s.e))]];
- return '<section><h2>Forecast Coverage Planner</h2><p class="muted">Explore desired sales coverage without changing the original forecast.</p>'+groups.map(([label,base],i)=>'<article><h3>'+label+' forecast</h3><strong>'+money(base)+'</strong><label>Desired coverage ($)<input type="number" min="0" step="0.01" value="'+base+'" oninput="coveragePreview(this,'+base+','+i+')"></label><div id="coverage-preview-'+i+'" aria-live="polite">Additional coverage: $0.00 · 0%</div></article>').join('')+'<button onclick="go(\'Safety Stock\')">Configure Safety Stock</button></section>'
+ return '<section id="coveragePlanner"><h2>Forecast Coverage Planner</h2><p class="muted">Explore desired sales coverage without changing the original forecast.</p>'+groups.map(([label,base],i)=>'<article><h3>'+label+' forecast</h3><strong>'+money(base)+'</strong><label>Desired coverage ($)<input type="number" min="0" step="0.01" value="'+base+'" oninput="coveragePreview(this,'+base+','+i+')"></label><div id="coverage-preview-'+i+'" aria-live="polite">Additional coverage: $0.00 · 0%</div></article>').join('')+'<button onclick="go(\'Safety Stock\')">Configure Safety Stock</button></section>'
 }
 function coveragePreview(input,base,i){
  const el=document.getElementById('coverage-preview-'+i);

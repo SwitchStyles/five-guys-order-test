@@ -72,9 +72,9 @@ test('safety history preserves original settings and exports coverage',async({pa
 test('safety backup validates retained values and restores settings',async({page:p})=>{
  await configure(p);const data=await stored(p);
  await p.evaluate(()=>{state.safety.enabled=false;save()});
- await p.evaluate(async data=>{await restore(new File([JSON.stringify(data)],'backup.json',{type:'application/json'}))},data);
+ handle(p);await p.evaluate(async data=>{await restore(new File([JSON.stringify(data)],'backup.json',{type:'application/json'}))},data);
  expect((await stored(p)).safety.enabled).toBe(true);
  const invalid=structuredClone(data);invalid.safety.preferences['Ground Beef'].values={fixed:-1};
- await p.evaluate(async data=>{window.alert=()=>{};await restore(new File([JSON.stringify(data)],'backup.json',{type:'application/json'}))},invalid);
- expect((await stored(p)).safety).toEqual(data.safety);
+ await p.evaluate(async data=>{window.alert=message=>{window.lastBackupError=message};await restore(new File([JSON.stringify(data)],'backup.json',{type:'application/json'}))},invalid);
+ expect(await p.evaluate(()=>window.lastBackupError)).toBe('Invalid backup file.');expect((await stored(p)).safety).toEqual(data.safety);
 });

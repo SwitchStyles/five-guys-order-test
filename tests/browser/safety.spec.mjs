@@ -128,7 +128,7 @@ test('target coverage selection inherits the matching planner target',async({pag
  const planner=p.locator('#coveragePlanner');
  await planner.locator('input').first().fill('45000');
  await planner.locator('input').nth(1).fill('55000');
- await button(p,'Safety Stock').click();
+ await button(p,'Forecast').click();await button(p,'Configure Safety Stock').click();
  await p.locator('#ss-preferences-5').selectOption('target');
  await p.locator('#ss-preferences-0').selectOption('target');
  expect((await stored(p)).safety.preferences['Ground Beef'].value).toBe(45000);
@@ -193,3 +193,5 @@ test('bulk planner targets distinguish bread and standard and filter active prod
  await button(p,'Expand all').click();
  await expect(p.locator('.ss-product details[open]')).toHaveCount(28);
 });
+
+test('settings accordion and global appearance',async({page:p})=>{await button(p,'Settings').click();await expect(p.locator('#nav button')).toHaveCount(5);await expect(p.locator('#settings-safety')).toBeHidden();await p.locator('#toggle-yields').click();await p.locator('#toggle-schedules').click();await expect(p.locator('#settings-yields')).toBeVisible();await expect(p.locator('#settings-schedules')).toBeVisible();await button(p,'Forecast').click();await button(p,'Configure Safety Stock').click();await expect(p.locator('#settings-safety')).toBeVisible();await p.locator('#toggle-safety').click();await expect(p.locator('#settings-safety')).toBeHidden();await button(p,'Inventory').click();await p.locator('#themeToggle').click();await expect(p.locator('body')).toHaveClass('dark');await p.reload();await expect(p.locator('body')).toHaveClass('dark');await p.locator('#themeToggle').click();await expect(p.locator('body')).not.toHaveClass('dark')});

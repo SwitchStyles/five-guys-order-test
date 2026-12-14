@@ -82,7 +82,7 @@ for(const [name,unit,size,yieldUSD,looseUSD] of packs){
     expect(row).toContain('"Cases","0.25"');expect(row).toContain('"'+unit+'","1"');
     expect(row).toContain('"Partial cases","'+(0.25+1/size)+'"');
     await click(p,'Settings');
-    const backup=JSON.parse(await download(p,'Export backup'));
+    await p.locator('#toggle-backup').click();const backup=JSON.parse(await download(p,'Export backup'));
     await p.evaluate(()=>{delete state.partialCases;state.counts={};state.history=[];save()});
     await click(p,'Order History');
     expect(await upload(p,'#historyFile',json)).toContain('1 added');

@@ -42,11 +42,11 @@ test('invalid backup rejected and cancelled restore preserves data',async({page}
  const changed=structuredClone(before);changed.dark=!before.dark;d=page.waitForEvent('dialog');u=upload(changed);dialog=await d;expect(dialog.message()).toContain('Replace saved app data');await dialog.dismiss();await u;expect(await saved(page)).toEqual(before);
 });
 test('schedule restore and minimum maximum schedule limits',async({page})=>{
- await nav(page,'Settings');const first=card(page,'Schedule 1');await expect(first.getByRole('button',{name:'Remove'})).toBeDisabled();await page.getByRole('button',{name:'Add third schedule'}).click();await expect(page.getByRole('button',{name:'Add third schedule'})).toBeDisabled();await page.getByRole('button',{name:'Save schedules'}).click();expect((await saved(page)).schedules).toHaveLength(3);
+ await nav(page,'Settings');await page.locator('#toggle-schedules').click();const first=card(page,'Schedule 1');await expect(first.getByRole('button',{name:'Remove'})).toBeDisabled();await page.getByRole('button',{name:'Add third schedule'}).click();await expect(page.getByRole('button',{name:'Add third schedule'})).toBeDisabled();await page.getByRole('button',{name:'Save schedules'}).click();expect((await saved(page)).schedules).toHaveLength(3);
  dismiss(page);await page.getByRole('button',{name:'Restore default schedules'}).click();expect((await saved(page)).schedules).toHaveLength(3);
  accept(page);await page.getByRole('button',{name:'Restore default schedules'}).click();expect((await saved(page)).schedules).toHaveLength(2);await expect(first.getByLabel('Order day')).toHaveValue('2');await expect(first.getByLabel('Delivery day')).toHaveValue('3');
 });
 test('yield validation and product order restoration',async({page})=>{
- await nav(page,'Settings');const p=card(page,'Pickles');const before=await saved(page);accept(page);await p.getByLabel('Jars yield ($)').fill('0');await p.getByLabel('Jars yield ($)').blur();await expect(p.getByLabel('Jars yield ($)')).toHaveValue(String(before.products[2][3][0][1]));
+ await nav(page,'Settings');await page.locator('#toggle-yields').click();await page.locator('#toggle-backup').click();const p=card(page,'Pickles');const before=await saved(page);accept(page);await p.getByLabel('Jars yield ($)').fill('0');await p.getByLabel('Jars yield ($)').blur();await expect(p.getByLabel('Jars yield ($)')).toHaveValue(String(before.products[2][3][0][1]));
  await p.getByRole('button',{name:'↑ Move up'}).click();expect((await saved(page)).products[1][0]).toBe('Pickles');accept(page);await page.getByRole('button',{name:'Restore default yields and order'}).click();expect((await saved(page)).products).toEqual(before.products);
 });

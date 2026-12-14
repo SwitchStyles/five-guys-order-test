@@ -150,7 +150,7 @@ for(const [label,damage] of [
   expect(await upload(p,packet(orders))).toContain('Invalid history');expect(await stored(p)).toEqual(before);
 });
 test('backup round trip includes history',async({page:p})=>{
-  await saveOrder(p);await button(p,'Settings').click();const backup=JSON.parse(await download(p,'Export backup'));
+  await saveOrder(p);await button(p,'Settings').click();await p.locator('#toggle-backup').click();const backup=JSON.parse(await download(p,'Export backup'));
   expect(backup.history).toHaveLength(1);await p.evaluate(()=>{state.history=[];save()});
   await upload(p,backup,'#restore');await expect.poll(()=>archive(p)).toEqual(backup.history);
 });

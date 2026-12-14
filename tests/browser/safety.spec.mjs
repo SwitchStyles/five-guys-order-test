@@ -177,8 +177,10 @@ test('backup restores saved planner targets',async({page:p})=>{
 
 test('bulk planner targets distinguish bread and standard and filter active products',async({page:p})=>{
  await configure(p);
+ await button(p,'Forecast').click();
  await p.locator('#coveragePlanner input').first().fill('45000');
  await p.locator('#coveragePlanner input').nth(1).fill('55000');
+ await button(p,'Configure Safety Stock').click();
  await p.locator('#ss-bulk-mode').selectOption('target');
  await p.locator('.ss-bulk-product').nth(0).check();
  await p.locator('.ss-bulk-product').nth(5).check();

@@ -191,14 +191,25 @@ function safetyPage(){
 }
 
 let calendarMonth=today().slice(0,7)+'-01',calendarSelected=today();
+function calendarDate(v){return typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&iso(new Date(v+'T12:00:00'))===v}
+function calendarOverrides(){return Array.isArray(state.calendarOverrides)?state.calendarOverrides.filter(x=>x&&[x.original,x.o,x.d,x.e].every(calendarDate)&&x.o<=x.d&&x.d<=x.e&&range(x.o,x.e).length<=61):[]}
 function calendarCycles(first,last){
- const result=[];
- for(let o=first;o<=last;o=add(o,1))for(const r of state.schedules)if(day(o)===r.o){
+ const overrides=calendarOverrides(),result=[];
+ for(let o=first;o<=last;o=add(o,1))for(const r of state.schedules)if(day(o)===r.o&&!overrides.some(x=>x.original===o)){
  const d=next(o,r.d),e=add(d,Math.min(...state.schedules.map(x=>(x.d-r.d+7)%7||7)));
  result.push({o,d,e,mode:r.id});
  }
- return result;
+ for(const x of overrides)if(x.o<=last&&x.e>=first)result.push({...x,mode:'custom'});
+ return result.sort((a,b)=>a.o.localeCompare(b.o));
 }
+function calendarSaveOverride(){
+ const original=document.getElementById('calOriginal').value,o=document.getElementById('calOrder').value,d=document.getElementById('calDelivery').value,e=document.getElementById('calEnd').value;
+ if(![original,o,d,e].every(calendarDate)||o>d||d>e||range(o,e).length>61||!state.schedules.some(r=>r.o===day(original))){alert('Choose a regular order date and valid replacement dates within 60 days.');return}
+ const others=calendarOverrides().filter(x=>x.original!==original);
+ if(others.some(x=>x.o===o||x.d===d)){alert('Conflicting holiday exception.');return}
+ state.calendarOverrides=[...others,{original,o,d,e}];save();render();
+}
+function calendarRemoveOverride(original){if(confirm('Remove this holiday exception?')){state.calendarOverrides=calendarOverrides().filter(x=>x.original!==original);save();render()}}
 function calendarMove(n){const d=new Date(calendarMonth+'T12:00:00');d.setMonth(d.getMonth()+n);calendarMonth=iso(d);render()}
 function calendarPick(d){calendarSelected=d;render()}
 function calendarToday(){calendarSelected=today();calendarMonth=today().slice(0,7)+'-01';render()}
@@ -211,13 +222,13 @@ function calendarPage(){
  const first=calendarMonth,last=add(first,32);const end=last.slice(0,7)+'-01';
  const days=range(first,add(end,-1)),cycles=calendarCycles(add(first,-14),add(end,14));
  const current=schedule();
- if(state.mode==='custom'&&current.ok)cycles.push({...current,mode:'custom'});
+ if(state.mode==='custom'&&current.ok&&!cycles.some(c=>c.o===current.o&&c.d===current.d))cycles.push({...current,mode:'custom'});
  const saved=records(), events=d=>[...cycles.filter(c=>c.o===d).map(c=>c.mode==='custom'?'Custom order':'Order'),...cycles.filter(c=>c.d===d).map(c=>'Delivery'),...(state.forecasts[d]?.status==='closed'?['Closed']:state.forecasts[d]?.status==='reduced'?['Reduced hours']:[]),...(saved.some(r=>r.order===d||r.delivery===d)?['Saved order']:[])];
  const selected=cycles.filter(c=>c.o===calendarSelected||c.d===calendarSelected);
  const upcoming=calendarCycles(today(),add(today(),21));
  const no=upcoming.find(c=>c.o>=today()),nd=calendarCycles(add(today(),-7),add(today(),21)).filter(c=>c.d>=today()).sort((a,b)=>a.d.localeCompare(b.d))[0];
- return `<section id="deliveryCalendar"><h2>Delivery Calendar</h2><p>Next regular order: ${no?nice(no.o):'None'}<br>Next regular delivery: ${nd?nice(nd.d):'None'}</p><div class="calControls"><button onclick="calendarMove(-1)" aria-label="Previous month">‹</button><strong>${new Date(first+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</strong><button onclick="calendarMove(1)" aria-label="Next month">›</button></div><div class="grid"><button onclick="calendarToday()">Today</button><button onclick="calendarView('month')" aria-pressed="${state.calendarView!=='agenda'}">Calendar</button><button onclick="calendarView('agenda')" aria-pressed="${state.calendarView==='agenda'}">Agenda</button></div>${state.calendarView==='agenda'?days.filter(d=>events(d).length).map(d=>`<p><button onclick="calendarPick('${d}')">${nice(d)} · ${events(d).join(', ')}</button></p>`).join(''):`<div class="calGrid">${weekdays.map(w=>'<small>'+w.slice(0,3)+'</small>').join('')}${'<span></span>'.repeat(day(first))}${days.map(d=>`<button aria-label="${nice(d)} ${events(d).join(', ')}" aria-pressed="${d===calendarSelected}" class="${selected.some(c=>d>=c.d&&d<=c.e)?'calCovered':''}" onclick="calendarPick('${d}')">${Number(d.slice(8))}<small>${events(d).map(e=>({Order:'O',Delivery:'D','Custom order':'H',Closed:'X','Reduced hours':'R','Saved order':'S'}[e])).join(' ')}</small></button>`).join('')}</div><small>O Order · D Delivery · H Custom · X Closed · R Reduced hours · S Saved · Shaded: delivery coverage</small>`}
- <h3>${nice(calendarSelected)}</h3><p>${events(calendarSelected).join(' · ')||'No scheduled event'}</p>${selected.map(c=>`<article><strong>${c.mode==='custom'?'Custom':'Recurring'} order</strong><p>Order: ${nice(c.o)}<br>Delivery: ${nice(c.d)}<br>Standard consumption: ${nice(add(c.o,1))} – ${nice(c.e)}<br>Bread consumption: ${nice(c.o)} – ${nice(c.e)}</p><button onclick="calendarStart('${c.o}','${esc(c.mode)}','${c.d}','${c.e}')">Start order</button></article>`).join('')}${saved.filter(r=>r.order===calendarSelected||r.delivery===calendarSelected).map(r=>`<details><summary>Saved order ${esc(r.order)} · ${esc(r.savedAt)}</summary>${detail(r)}</details>`).join('')}</section>`;
+ return `<section id="deliveryCalendar"><h2>Delivery Calendar</h2><p>Next scheduled order: ${no?nice(no.o):'None'}<br>Next scheduled delivery: ${nd?nice(nd.d):'None'}</p><div class="calControls"><button onclick="calendarMove(-1)" aria-label="Previous month">‹</button><strong>${new Date(first+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</strong><button onclick="calendarMove(1)" aria-label="Next month">›</button></div><div class="grid"><button onclick="calendarToday()">Today</button><button onclick="calendarView('month')" aria-pressed="${state.calendarView!=='agenda'}">Calendar</button><button onclick="calendarView('agenda')" aria-pressed="${state.calendarView==='agenda'}">Agenda</button></div>${state.calendarView==='agenda'?days.filter(d=>events(d).length).map(d=>`<p><button onclick="calendarPick('${d}')">${nice(d)} · ${events(d).join(', ')}</button></p>`).join(''):`<div class="calGrid">${weekdays.map(w=>'<small>'+w.slice(0,3)+'</small>').join('')}${'<span></span>'.repeat(day(first))}${days.map(d=>`<button aria-label="${nice(d)} ${events(d).join(', ')}" aria-pressed="${d===calendarSelected}" class="${selected.some(c=>d>=add(c.o,1)&&d<=c.e)?'calCovered':''}" onclick="calendarPick('${d}')">${Number(d.slice(8))}<small>${events(d).map(e=>({Order:'O',Delivery:'D','Custom order':'H',Closed:'X','Reduced hours':'R','Saved order':'S'}[e])).join(' ')}</small></button>`).join('')}</div><small>O Order · D Delivery · H Custom · X Closed · R Reduced hours · S Saved · Shaded: standard consumption</small>`}
+ <details><summary>Holiday schedule exceptions</summary><label>Regular order being replaced<input id="calOriginal" type="date" value="${calendarSelected}"></label><label>Replacement order<input id="calOrder" type="date" value="${calendarSelected}"></label><label>Delivery<input id="calDelivery" type="date"></label><label>Consumption end<input id="calEnd" type="date"></label><button onclick="calendarSaveOverride()">Save exception</button>${calendarOverrides().map(x=>`<p>${nice(x.original)} → ${nice(x.o)} · Delivery ${nice(x.d)} <button onclick="calendarRemoveOverride('${x.original}')">Remove</button></p>`).join('')}</details><h3>${nice(calendarSelected)}</h3><p>${events(calendarSelected).join(' · ')||'No scheduled event'}</p>${selected.map(c=>`<article><strong>${c.mode==='custom'?'Custom':'Recurring'} order</strong><p>Order: ${nice(c.o)}<br>Delivery: ${nice(c.d)}<br>Standard consumption: ${nice(add(c.o,1))} – ${nice(c.e)}<br>Bread consumption: ${nice(c.o)} – ${nice(c.e)}</p><button onclick="calendarStart('${c.o}','${esc(c.mode)}','${c.d}','${c.e}')">Start order</button></article>`).join('')}${saved.filter(r=>r.order===calendarSelected||r.delivery===calendarSelected).map(r=>`<details><summary>Saved order ${esc(r.order)} · ${esc(r.savedAt)}</summary>${detail(r)}</details>`).join('')}</section>`;
 }
 
 function render(){document.body.classList.toggle('dark',state.dark);updateThemeButton();document.getElementById('nav').innerHTML=['Forecast','Inventory','Summary','Calendar','Order History','Settings'].map(t=>`<button class="${tab===t?'active':''}" onclick="go('${t}')">${t}</button>`).join('');let s=schedule(),out='';

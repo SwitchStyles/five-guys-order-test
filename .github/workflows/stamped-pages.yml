@@ -1,0 +1,41 @@
+name: Stamped TEST Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: stamped-test-pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stamp static assets
+        run: |
+          mkdir -p _site
+          cp index.html sw.js manifest.json icon-180.png icon-192.png icon-512.png _site/
+          python3 - <<'PY'
+          import os, pathlib, datetime, re
+          sha=os.environ['GITHUB_SHA']
+          assert re.fullmatch('[a-f0-9]{40}',sha)
+          stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+          for name in ['index.html','sw.js']:
+              p=pathlib.Path('_site')/name
+              p.write_text(p.read_text().replace('__BUILD_SHA__',sha).replace('__BUILD_TIME__',stamp))
+          assert sha in pathlib.Path('_site/index.html').read_text()
+          assert sha in pathlib.Path('_site/sw.js').read_text()
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment

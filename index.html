@@ -412,9 +412,14 @@ async function restore(file){
   if(!file)return;
   try{
     const v=JSON.parse(await file.text());
-    check(isMap(v)&&Object.keys(v).every(k=>['schedules','products','mode','order','delivery','end','forecasts','counts','final','dark','history','partialCases','safety','coverageTargets'].includes(k)));
+    check(isMap(v)&&Object.keys(v).every(k=>['schedules','products','mode','order','delivery','end','forecasts','counts','final','dark','history','partialCases','safety','coverageTargets','calendarView','calendarOverrides'].includes(k)));
     if(v.schedules===undefined)v.schedules=clone(defaultSchedules);
     if(v.coverageTargets!==undefined)check(isMap(v.coverageTargets)&&Object.entries(v.coverageTargets).every(([k,x])=>['0','1'].includes(k)&&numeric(x)&&x>=0));
+    if(v.calendarView!==undefined)check(['month','agenda'].includes(v.calendarView));
+    if(v.calendarOverrides!==undefined){
+      check(Array.isArray(v.calendarOverrides)&&v.calendarOverrides.every(x=>x&&[x.original,x.o,x.d,x.e].every(calendarDate)&&x.o<=x.d&&x.d<=x.e&&range(x.o,x.e).length<=61));
+      for(const k of ['original','o','d'])check(new Set(v.calendarOverrides.map(x=>x[k])).size===v.calendarOverrides.length);
+    }
     validateInputs(v);
     check(typeof v.dark==='boolean');
     const hasHistory=v.history!==undefined;

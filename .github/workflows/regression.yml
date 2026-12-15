@@ -12,6 +12,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Python disconnect regression tests
+        run: python3 -m unittest discover -s tests -p test_http_server.py -v
       - name: Node regression tests
         run: |
           set -o pipefail

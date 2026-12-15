@@ -2,6 +2,7 @@ import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 
 const button=(p,name)=>p.getByRole('button',{name,exact:true});
+const orderStep=async(p,name)=>{if(!await p.locator('#orderSteps').isVisible())await button(p,'Order').click();await button(p,name).click()};
 const openHistory=p=>button(p,'Order History').click();
 const saveOrder=p=>button(p,'Save completed order').click();
 const stored=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('fg-order-test-v1')));
@@ -80,7 +81,7 @@ test('safety backup validates retained values and restores settings',async({page
 });
 
 test('coverage planner refreshes immediately on daily forecast input',async({page:p})=>{
- await button(p,'Forecast').click();
+ await orderStep(p,'Forecast');
  const planner=p.locator('#coveragePlanner');
  await expect(planner.locator('article').nth(0).locator('strong')).toHaveText('$40,000.00');
  await expect(planner.locator('article').nth(1).locator('strong')).toHaveText('$50,000.00');
@@ -106,29 +107,29 @@ test('bulk safety preferences retain previous method values and new order clears
 });
 
 test('desired coverage survives tab navigation, forecast edits and reload',async({page:p})=>{
- await button(p,'Forecast').click();
+ await orderStep(p,'Forecast');
  const planner=p.locator('#coveragePlanner');
  await planner.locator('input').first().fill('45000');
  await planner.locator('input').nth(1).fill('55000');
  await button(p,'Enter inventory').click();
- await button(p,'Forecast').click();
+ await orderStep(p,'Forecast');
  await expect(planner.locator('input').first()).toHaveValue('45000');
  await expect(planner.locator('input').nth(1)).toHaveValue('55000');
  await p.locator('.forecast-entry').nth(1).fill('12000');
  await expect(planner.locator('input').first()).toHaveValue('45000');
  await expect(planner.locator('#coverage-preview-0')).toContainText('$3,000.00');
- await p.reload();await button(p,'Forecast').click();
+ await p.reload();await orderStep(p,'Forecast');
  await expect(planner.locator('input').first()).toHaveValue('45000');
  await button(p,'Reset desired coverage').click();
  await expect(planner.locator('input').first()).toHaveValue('42000');
 });
 
 test('target coverage selection inherits the matching planner target',async({page:p})=>{
- await button(p,'Forecast').click();
+ await orderStep(p,'Forecast');
  const planner=p.locator('#coveragePlanner');
  await planner.locator('input').first().fill('45000');
  await planner.locator('input').nth(1).fill('55000');
- await button(p,'Forecast').click();await button(p,'Configure Safety Stock').click();
+ await orderStep(p,'Forecast');await button(p,'Configure Safety Stock').click();
  await p.locator('#ss-preferences-5').selectOption('target');
  await p.locator('#ss-preferences-0').selectOption('target');
  expect((await stored(p)).safety.preferences['Ground Beef'].value).toBe(45000);
@@ -167,7 +168,7 @@ test('reset safety scopes independently with confirmation',async({page:p})=>{
  expect(s.overrides).toEqual({});expect(s.preferences['Ground Beef'].value).toBe(5);
 });
 test('backup restores saved planner targets',async({page:p})=>{
- await button(p,'Forecast').click();
+ await orderStep(p,'Forecast');
  await p.locator('#coveragePlanner input').first().fill('45000');
  const data=await stored(p);
  await p.evaluate(()=>resetCoverageTargets());
@@ -177,7 +178,7 @@ test('backup restores saved planner targets',async({page:p})=>{
 
 test('bulk planner targets distinguish bread and standard and filter active products',async({page:p})=>{
  await configure(p);
- await button(p,'Forecast').click();
+ await orderStep(p,'Forecast');
  await p.locator('#coveragePlanner input').first().fill('45000');
  await p.locator('#coveragePlanner input').nth(1).fill('55000');
  await button(p,'Configure Safety Stock').click();
@@ -196,4 +197,4 @@ test('bulk planner targets distinguish bread and standard and filter active prod
  await expect(p.locator('.ss-product details[open]')).toHaveCount(28);
 });
 
-test('settings accordion and global appearance',async({page:p})=>{await button(p,'Settings').click();await expect(p.locator('#nav button')).toHaveCount(6);await expect(p.locator('#settings-safety')).toBeHidden();await p.locator('#toggle-yields').click();await p.locator('#toggle-schedules').click();await expect(p.locator('#settings-yields')).toBeVisible();await expect(p.locator('#settings-schedules')).toBeVisible();await button(p,'Forecast').click();await button(p,'Configure Safety Stock').click();await expect(p.locator('#settings-safety')).toBeVisible();await p.locator('#toggle-safety').click();await expect(p.locator('#settings-safety')).toBeHidden();await button(p,'Inventory').click();await p.locator('#themeToggle').click();await expect(p.locator('body')).toHaveClass('dark');await p.reload();await expect(p.locator('body')).toHaveClass('dark');await p.locator('#themeToggle').click();await expect(p.locator('body')).not.toHaveClass('dark')});
+test('settings accordion and global appearance',async({page:p})=>{await button(p,'Settings').click();await expect(p.locator('#bottomNav button')).toHaveCount(4);await expect(p.locator('#orderSteps')).toBeHidden();await expect(p.locator('#settings-safety')).toBeHidden();await p.locator('#toggle-yields').click();await p.locator('#toggle-schedules').click();await expect(p.locator('#settings-yields')).toBeVisible();await expect(p.locator('#settings-schedules')).toBeVisible();await orderStep(p,'Forecast');await button(p,'Configure Safety Stock').click();await expect(p.locator('#settings-safety')).toBeVisible();await p.locator('#toggle-safety').click();await expect(p.locator('#settings-safety')).toBeHidden();await orderStep(p,'Inventory');await p.locator('#themeToggle').click();await expect(p.locator('body')).toHaveClass('dark');await p.reload();await expect(p.locator('body')).toHaveClass('dark');await p.locator('#themeToggle').click();await expect(p.locator('body')).not.toHaveClass('dark')});

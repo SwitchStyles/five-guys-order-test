@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 const saved=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('fg-order-test-v1')));
-const nav=(p,n)=>p.locator('#nav').getByRole('button',{name:n,exact:true}).click();
+const nav=async(p,n)=>{if(['Forecast','Inventory','Summary'].includes(n)&&!await p.locator('#orderSteps').isVisible())await p.locator('#bottomNav').getByRole('button',{name:'Order',exact:true}).click();await p.locator('#nav').getByRole('button',{name:n,exact:true}).click()};
 const card=(p,n)=>p.locator('article').filter({has:p.getByRole('heading',{name:n,exact:true})});
 const accept=p=>p.once('dialog',d=>d.accept());
 const dismiss=p=>p.once('dialog',d=>d.dismiss());

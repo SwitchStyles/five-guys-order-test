@@ -7,7 +7,7 @@ const packs=[
   ['Lettuce','Heads',24,16234,676],
   ['Mushrooms','Bags',4,15308,3827]
 ];
-const click=(p,name)=>p.getByRole('button',{name,exact:true}).click();
+const click=async(p,name)=>{if(['Forecast','Inventory','Summary'].includes(name)&&!await p.locator('#orderSteps').isVisible())await p.locator('#bottomNav').getByRole('button',{name:'Order',exact:true}).click();await p.getByRole('button',{name,exact:true}).click()};
 const card=(p,name)=>p.locator('article').filter({has:p.getByRole('heading',{name,exact:true})});
 const stored=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('fg-order-test-v1')));
 async function download(p,name){

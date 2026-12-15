@@ -193,7 +193,7 @@ function safetyPage(){
 let calendarMonth=today().slice(0,7)+'-01',calendarSelected=today();
 function calendarCycles(first,last){
  const result=[];
- for(const o of range(first,last))for(const r of state.schedules)if(day(o)===r.o){
+ for(let o=first;o<=last;o=add(o,1))for(const r of state.schedules)if(day(o)===r.o){
  const d=next(o,r.d),e=add(d,Math.min(...state.schedules.map(x=>(x.d-r.d+7)%7||7)));
  result.push({o,d,e,mode:r.id});
  }
@@ -208,7 +208,7 @@ function calendarStart(o,mode,d,e){
  Object.assign(state,{order:o,mode,delivery:d,end:e});save();go('Forecast');
 }
 function calendarPage(){
- const first=calendarMonth,last=add(first,32-Number(first.slice(8)));const end=last.slice(0,7)+'-01';
+ const first=calendarMonth,last=add(first,32);const end=last.slice(0,7)+'-01';
  const days=range(first,add(end,-1)),cycles=calendarCycles(add(first,-14),add(end,14));
  const current=schedule();
  if(state.mode==='custom'&&current.ok)cycles.push({...current,mode:'custom'});

@@ -33,3 +33,13 @@ test('schedule validation rejects excess schedules',()=>{const r=setup();assert.
 for(const [mode,value,extra,qty] of [['off',0,0,21],['fixed',2,1334,23],['percentage',5,1076.7,22],['target',23000,1466,23]])test('safety stock '+mode,()=>{const r=setup();const c=r('safetyCoverage(21534,667,8004,'+JSON.stringify({mode,value})+')');assert.ok(Math.abs(c.extra-extra)<1e-8);assert.equal(c.qty,qty)});
 test('safety stock disabled and target floor',()=>{const r=setup();assert.equal(r("safetyCoverage(100,10,0,{mode:'fixed',value:5},false).target"),100);assert.equal(r("safetyCoverage(100,10,0,{mode:'target',value:50}).target"),100)});
 test('safety stock surplus and zero forecast',()=>{const r=setup();assert.equal(r("safetyCoverage(100,10,200,{mode:'fixed',value:5}).qty"),0);assert.equal(r("safetyCoverage(0,10,0,{mode:'percentage',value:5}).qty"),0)});
+
+
+function calendarSetup(){return setup(source+script.slice(script.indexOf('let calendarMonth='),script.indexOf('function render(){')))}
+test('calendar recurring Tuesday',()=>{const r=calendarSetup();assert.equal(r("calendarCycles('2026-12-15','2026-12-15')[0].d"),'2026-12-16')});
+test('calendar recurring Friday',()=>{const r=calendarSetup();assert.equal(r("calendarCycles('2026-12-18','2026-12-18')[0].e"),'2026-12-23')});
+test('calendar third delivery',()=>{const r=calendarSetup();r("state.schedules.push({id:'extra',o:3,d:4})");assert.equal(r("calendarCycles('2026-12-15','2026-12-15')[0].e"),'2026-12-17')});
+test('calendar holiday replaces regular event',()=>{const r=calendarSetup();r("state.calendarOverrides=[{original:'2026-12-25',o:'2026-12-24',d:'2026-12-26',e:'2026-12-30'}]");assert.equal(r("calendarCycles('2026-12-24','2026-12-25').length"),1);assert.equal(r("calendarCycles('2026-12-24','2026-12-25')[0].o"),'2026-12-24')});
+test('calendar leap date validation',()=>{const r=calendarSetup();assert.equal(r("calendarDate('2028-02-29')"),true);assert.equal(r("calendarDate('2027-02-29')"),false)});
+test('calendar generation does not mutate active order',()=>{const r=calendarSetup();const before=r('JSON.stringify(state)');r("calendarCycles('2026-12-01','2027-01-31')");assert.equal(r('JSON.stringify(state)'),before)});
+test('calendar year boundary',()=>{const r=calendarSetup();assert.equal(r("calendarCycles('2027-01-01','2027-01-01')[0].d"),'2027-01-02')});

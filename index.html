@@ -43,7 +43,8 @@ const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximum
 const nice=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
 const valid=x=>x!==''&&x!==undefined&&x!==null&&Number.isFinite(Number(x))&&Number(x)>=0;
 function activeSchedule(){return state.schedules.find(x=>x.id===state.mode)||state.schedules[0]}
-function schedule(){let o=state.order,d=state.delivery,e=state.end;if(state.mode!=='custom'&&o){let r=activeSchedule();d=next(o,r.d);let gap=Math.min(...state.schedules.map(x=>(x.d-r.d+7)%7||7));e=add(d,gap)}return {o,d,e,ok:!!(o&&d&&e&&o<=d&&d<=e&&(new Date(e)-new Date(o))/86400000<=60)}}
+function recurringCycle(o,r){const d=next(o,r.d),gap=Math.min(...state.schedules.map(x=>(x.d-r.d+7)%7||7));return {o,d,e:add(d,gap),mode:r.id}}
+function schedule(){let o=state.order,d=state.delivery,e=state.end;if(state.mode!=='custom'&&o){({d,e}=recurringCycle(o,activeSchedule()))}return {o,d,e,ok:!!(o&&d&&e&&o<=d&&d<=e&&(new Date(e)-new Date(o))/86400000<=60)}}
 function range(a,b){let r=[];for(let s=a;s&&s<=b&&r.length<62;s=add(s,1))r.push(s);return r}
 function forecast(s){let f=state.forecasts[s];return f?.status==='closed'?0:valid(f?.sales)?Number(f.sales):null}
 function sum(ds){return ds.reduce((a,d)=>a+(forecast(d)??0),0)}
@@ -196,8 +197,7 @@ function calendarOverrides(){return Array.isArray(state.calendarOverrides)?state
 function calendarCycles(first,last){
  const overrides=calendarOverrides(),result=[];
  for(let o=first;o<=last;o=add(o,1))for(const r of state.schedules)if(day(o)===r.o&&!overrides.some(x=>x.original===o)){
- const d=next(o,r.d),e=add(d,Math.min(...state.schedules.map(x=>(x.d-r.d+7)%7||7)));
- result.push({o,d,e,mode:r.id});
+ result.push(recurringCycle(o,r));
  }
  for(const x of overrides)if(x.o<=last&&x.e>=first)result.push({...x,mode:'custom'});
  return result.sort((a,b)=>a.o.localeCompare(b.o));
@@ -206,7 +206,7 @@ function calendarSaveOverride(){
  const original=document.getElementById('calOriginal').value,o=document.getElementById('calOrder').value,d=document.getElementById('calDelivery').value,e=document.getElementById('calEnd').value;
  if(![original,o,d,e].every(calendarDate)||o>d||d>e||range(o,e).length>61||!state.schedules.some(r=>r.o===day(original))){alert('Choose a regular order date and valid replacement dates within 60 days.');return}
  const others=calendarOverrides().filter(x=>x.original!==original);
- if(others.some(x=>x.o===o||x.d===d)){alert('Conflicting holiday exception.');return}
+ if(others.some(x=>x.o===o||x.d===d)||calendarCycles(add(o,-7),add(d,7)).some(x=>x.mode!=='custom'&&x.o!==original&&(x.o===o||x.d===d))){alert('Conflicting holiday exception.');return}
  state.calendarOverrides=[...others,{original,o,d,e}];save();render();
 }
 function calendarRemoveOverride(original){if(confirm('Remove this holiday exception?')){state.calendarOverrides=calendarOverrides().filter(x=>x.original!==original);save();render()}}

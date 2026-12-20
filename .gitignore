@@ -1,3 +1,7 @@
 node_modules/
 playwright-report/
 test-results/
+
+# Local regression artifacts
+browser-results.json
+__pycache__/

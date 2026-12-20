@@ -47,9 +47,9 @@ jobs:
                curl -fsS "https://switchstyles.github.io/five-guys-order-test/sw.js?build=$GITHUB_SHA" -o /tmp/sw.js &&
                grep -Fq "id=\"buildCommit\">$GITHUB_SHA<" /tmp/root.html &&
                grep -Fq "id=\"buildCommit\">$GITHUB_SHA<" /tmp/index.html &&
-               grep -Fq "fg-order-isolated-test-v2.0.0-$GITHUB_SHA" /tmp/sw.js &&
-               grep -Fq "Version 2.0.0 TEST" /tmp/index.html; then
-              echo "Verified root, index.html and service worker for $GITHUB_SHA (v2.0.0 TEST)"
+               grep -Fq "fg-order-isolated-test-v2.0.1-$GITHUB_SHA" /tmp/sw.js &&
+               grep -Fq "Version 2.0.1 TEST" /tmp/index.html; then
+              echo "Verified root, index.html and service worker for $GITHUB_SHA (v2.0.1 TEST)"
               grep -oE '<time id="buildTime">[^<]+' /tmp/index.html
               exit 0
             fi

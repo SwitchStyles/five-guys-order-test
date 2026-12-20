@@ -1,0 +1,4518 @@
+{
+  "config": {
+    "configFile": "/workspace/scratch/745c09bc3cf0/five-guys-order-test/playwright.config.mjs",
+    "rootDir": "/workspace/scratch/745c09bc3cf0/five-guys-order-test/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/scratch/745c09bc3cf0/five-guys-order-test/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/scratch/745c09bc3cf0/five-guys-order-test/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/workspace/scratch/745c09bc3cf0/five-guys-order-test/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/workspace/scratch/745c09bc3cf0/five-guys-order-test/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "calendar.spec.mjs",
+      "file": "calendar.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "calendar month navigation and selection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-0728991bb1d4d4fdd949",
+          "file": "calendar.spec.mjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "calendar view preference persists",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-3451fa499e6c8056c955",
+          "file": "calendar.spec.mjs",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "holiday exception persists and replaces regular event",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-bbbdf3da78273b6419f8",
+          "file": "calendar.spec.mjs",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "calendar browsing and cancelled start preserve active order",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-7eac5b9d82bba0c2a53b",
+          "file": "calendar.spec.mjs",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "calendar mobile layout 320",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-3f3e78e4b0cda01336df",
+          "file": "calendar.spec.mjs",
+          "line": 74,
+          "column": 33
+        },
+        {
+          "title": "calendar mobile layout 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-19fd06321b45eea05cdb",
+          "file": "calendar.spec.mjs",
+          "line": 74,
+          "column": 33
+        },
+        {
+          "title": "calendar offline reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-c8c5c8e10242a90e9847",
+          "file": "calendar.spec.mjs",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "accepted calendar start preserves counts forecasts and final quantities",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-1260d83ec0574ed6279e",
+          "file": "calendar.spec.mjs",
+          "line": 102,
+          "column": 1
+        },
+        {
+          "title": "holiday collision with another recurring delivery rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-0a1ad98180b5faf0121a",
+          "file": "calendar.spec.mjs",
+          "line": 121,
+          "column": 1
+        },
+        {
+          "title": "calendar date arithmetic across daylight saving transitions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-8010cf4360b1a0e73a06",
+          "file": "calendar.spec.mjs",
+          "line": 134,
+          "column": 1
+        },
+        {
+          "title": "holiday override replaces original and starts exact custom schedule",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-d5d00ede7c54adbf68bd",
+          "file": "calendar.spec.mjs",
+          "line": 148,
+          "column": 1
+        },
+        {
+          "title": "calendar exposes multiple immutable historical orders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-816687df4f51cc92dddd",
+          "file": "calendar.spec.mjs",
+          "line": 173,
+          "column": 1
+        },
+        {
+          "title": "calendar backup restores preferences and rejects duplicate exceptions atomically",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-394e3342467f0c38e2f7",
+          "file": "calendar.spec.mjs",
+          "line": 201,
+          "column": 1
+        },
+        {
+          "title": "unstamped source does not claim deployment identity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-b1629dbbc9e67f99b00f",
+          "file": "calendar.spec.mjs",
+          "line": 224,
+          "column": 1
+        },
+        {
+          "title": "stamped HTML displays embedded commit and timestamp",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-1370c9027e1c364a1409",
+          "file": "calendar.spec.mjs",
+          "line": 230,
+          "column": 1
+        },
+        {
+          "title": "calendar month navigation and selection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-977d5675f7ca45f40580",
+          "file": "calendar.spec.mjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "calendar view preference persists",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-9cf37df3ae94f9568457",
+          "file": "calendar.spec.mjs",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "holiday exception persists and replaces regular event",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-2fb9c2d367cd89912b1d",
+          "file": "calendar.spec.mjs",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "calendar browsing and cancelled start preserve active order",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-6405474394b32e5b16b4",
+          "file": "calendar.spec.mjs",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "calendar mobile layout 320",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-a9b60d2af33edcb403e7",
+          "file": "calendar.spec.mjs",
+          "line": 74,
+          "column": 33
+        },
+        {
+          "title": "calendar mobile layout 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-ea3045790c638389a0cf",
+          "file": "calendar.spec.mjs",
+          "line": 74,
+          "column": 33
+        },
+        {
+          "title": "calendar offline reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-5bfc53e64ce835d912fd",
+          "file": "calendar.spec.mjs",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "accepted calendar start preserves counts forecasts and final quantities",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-189778afd7443bb4b3f8",
+          "file": "calendar.spec.mjs",
+          "line": 102,
+          "column": 1
+        },
+        {
+          "title": "holiday collision with another recurring delivery rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-d0b0b69f51859dc0eb8a",
+          "file": "calendar.spec.mjs",
+          "line": 121,
+          "column": 1
+        },
+        {
+          "title": "calendar date arithmetic across daylight saving transitions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-d8afb60cbb487f7ca4d8",
+          "file": "calendar.spec.mjs",
+          "line": 134,
+          "column": 1
+        },
+        {
+          "title": "holiday override replaces original and starts exact custom schedule",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-a45f3015421b59741143",
+          "file": "calendar.spec.mjs",
+          "line": 148,
+          "column": 1
+        },
+        {
+          "title": "calendar exposes multiple immutable historical orders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-87c4e03a8ca122ab3898",
+          "file": "calendar.spec.mjs",
+          "line": 173,
+          "column": 1
+        },
+        {
+          "title": "calendar backup restores preferences and rejects duplicate exceptions atomically",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-659b53e85c2cbd5366b9",
+          "file": "calendar.spec.mjs",
+          "line": 201,
+          "column": 1
+        },
+        {
+          "title": "unstamped source does not claim deployment identity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-9d6e96f3cb5b3e34105b",
+          "file": "calendar.spec.mjs",
+          "line": 224,
+          "column": 1
+        },
+        {
+          "title": "stamped HTML displays embedded commit and timestamp",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "7311b0c50e8afe45e024-40fe5eb621947e5889b4",
+          "file": "calendar.spec.mjs",
+          "line": 230,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "expanded.spec.mjs",
+      "file": "expanded.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "bread decisions and completed order copying",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-c5cc2ae13fc93078d27a",
+          "file": "expanded.spec.mjs",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "skipped confirmation is not permanent and clipboard fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-ba1a2026d78532a59877",
+          "file": "expanded.spec.mjs",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "title": "forecast reset and new order preserve unrelated settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-ad480165206aead36526",
+          "file": "expanded.spec.mjs",
+          "line": 114,
+          "column": 1
+        },
+        {
+          "title": "holiday schedule closed and reduced hours",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-57aa9d23f145f128aaf8",
+          "file": "expanded.spec.mjs",
+          "line": 157,
+          "column": 1
+        },
+        {
+          "title": "invalid backup rejected and cancelled restore preserves data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-aa476cf17c697d6fd6ad",
+          "file": "expanded.spec.mjs",
+          "line": 179,
+          "column": 1
+        },
+        {
+          "title": "schedule restore and minimum maximum schedule limits",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-b4499dfdf471d06168d7",
+          "file": "expanded.spec.mjs",
+          "line": 209,
+          "column": 1
+        },
+        {
+          "title": "yield validation and product order restoration",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-291db8566782a79c8e6a",
+          "file": "expanded.spec.mjs",
+          "line": 241,
+          "column": 1
+        },
+        {
+          "title": "bread decisions and completed order copying",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-a02a0dde8f2808e81278",
+          "file": "expanded.spec.mjs",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "skipped confirmation is not permanent and clipboard fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-845b580593d85f430ce3",
+          "file": "expanded.spec.mjs",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "title": "forecast reset and new order preserve unrelated settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-37231998a99911383ad2",
+          "file": "expanded.spec.mjs",
+          "line": 114,
+          "column": 1
+        },
+        {
+          "title": "holiday schedule closed and reduced hours",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-8a737eecc9abadf4bb12",
+          "file": "expanded.spec.mjs",
+          "line": 157,
+          "column": 1
+        },
+        {
+          "title": "invalid backup rejected and cancelled restore preserves data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-c1fb0997a7ba0697bad2",
+          "file": "expanded.spec.mjs",
+          "line": 179,
+          "column": 1
+        },
+        {
+          "title": "schedule restore and minimum maximum schedule limits",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-aa9e40cf7c76d4d62aaf",
+          "file": "expanded.spec.mjs",
+          "line": 209,
+          "column": 1
+        },
+        {
+          "title": "yield validation and product order restoration",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb6db7b16b076227ec81-53815500b342d75ab7d0",
+          "file": "expanded.spec.mjs",
+          "line": 241,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "header-standard.spec.mjs",
+      "file": "header-standard.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "header: actual decoded 192 px artwork",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-c70c2f2613336632acbe",
+          "file": "header-standard.spec.mjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "header: exact local PNG bytes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-05265ed50098c153a9a9",
+          "file": "header-standard.spec.mjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "header: dimensions and radius",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-92d196fae08adbfa59ec",
+          "file": "header-standard.spec.mjs",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "header: primary title",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-562c4e52434b1c4fe640",
+          "file": "header-standard.spec.mjs",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "header: version directly below title",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-7dbbc411a921da218903",
+          "file": "header-standard.spec.mjs",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "header: unmistakable TEST identity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-5332375375758d712560",
+          "file": "header-standard.spec.mjs",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "header: single accessible 44 px theme toggle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-72dbd8a92ee068998c3b",
+          "file": "header-standard.spec.mjs",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "header: appearance survives reload and artwork stays visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-46353a049e82d06fb394",
+          "file": "header-standard.spec.mjs",
+          "line": 86,
+          "column": 1
+        },
+        {
+          "title": "header: connection label is live and accessible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-01219a59ba6c814a643f",
+          "file": "header-standard.spec.mjs",
+          "line": 96,
+          "column": 1
+        },
+        {
+          "title": "header: connection transitions without reloading",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-943e4ba74371616f8bb2",
+          "file": "header-standard.spec.mjs",
+          "line": 104,
+          "column": 1
+        },
+        {
+          "title": "header: no overlap at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-edbf815f1884da51ce33",
+          "file": "header-standard.spec.mjs",
+          "line": 118,
+          "column": 93
+        },
+        {
+          "title": "header: no overlap at 375px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-e35a66bd382b91306d18",
+          "file": "header-standard.spec.mjs",
+          "line": 118,
+          "column": 93
+        },
+        {
+          "title": "header: no overlap at 390px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-7e50fb50391098f9249a",
+          "file": "header-standard.spec.mjs",
+          "line": 118,
+          "column": 93
+        },
+        {
+          "title": "header: no overlap at 430px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-99ebcb12d38f3a26aef3",
+          "file": "header-standard.spec.mjs",
+          "line": 118,
+          "column": 93
+        },
+        {
+          "title": "header: no overlap at 844px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-9a24f5f60a34c6fc5c7d",
+          "file": "header-standard.spec.mjs",
+          "line": 118,
+          "column": 93
+        },
+        {
+          "title": "header: cached artwork and Offline on offline reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-223ac175126005f11a3b",
+          "file": "header-standard.spec.mjs",
+          "line": 135,
+          "column": 1
+        },
+        {
+          "title": "header: presentation changes do not lose working data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-b84ccbb37f9c0a7d0e69",
+          "file": "header-standard.spec.mjs",
+          "line": 153,
+          "column": 1
+        },
+        {
+          "title": "header: actual decoded 192 px artwork",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-24ac713b8f5712fd1ecf",
+          "file": "header-standard.spec.mjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "header: exact local PNG bytes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-d5052e5174fa149cbc00",
+          "file": "header-standard.spec.mjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "header: dimensions and radius",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-5bfaf1686dfc27985821",
+          "file": "header-standard.spec.mjs",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "header: primary title",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-40970fa513057814574c",
+          "file": "header-standard.spec.mjs",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "header: version directly below title",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-e2eb5c6dfc0da4bc6971",
+          "file": "header-standard.spec.mjs",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "header: unmistakable TEST identity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-51b72842363ee32fb685",
+          "file": "header-standard.spec.mjs",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "header: single accessible 44 px theme toggle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-3950852580abc83022c6",
+          "file": "header-standard.spec.mjs",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "header: appearance survives reload and artwork stays visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-027e8988a7f043855e84",
+          "file": "header-standard.spec.mjs",
+          "line": 86,
+          "column": 1
+        },
+        {
+          "title": "header: connection label is live and accessible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-1521dfdce48d01587f1e",
+          "file": "header-standard.spec.mjs",
+          "line": 96,
+          "column": 1
+        },
+        {
+          "title": "header: connection transitions without reloading",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-bc8f83a020db17ea4762",
+          "file": "header-standard.spec.mjs",
+          "line": 104,
+          "column": 1
+        },
+        {
+          "title": "header: no overlap at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-6cdfed08e134994ed896",
+          "file": "header-standard.spec.mjs",
+          "line": 118,
+          "column": 93
+        },
+        {
+          "title": "header: no overlap at 375px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-3811940b0973e939a4c0",
+          "file": "header-standard.spec.mjs",
+          "line": 118,
+          "column": 93
+        },
+        {
+          "title": "header: no overlap at 390px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-99f0bb12f42219a73f64",
+          "file": "header-standard.spec.mjs",
+          "line": 118,
+          "column": 93
+        },
+        {
+          "title": "header: no overlap at 430px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-b0bba23e1be6a093cd5f",
+          "file": "header-standard.spec.mjs",
+          "line": 118,
+          "column": 93
+        },
+        {
+          "title": "header: no overlap at 844px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-de4cd0cc41cf1dd4fb30",
+          "file": "header-standard.spec.mjs",
+          "line": 118,
+          "column": 93
+        },
+        {
+          "title": "header: cached artwork and Offline on offline reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-dd291b505e149a1eec1c",
+          "file": "header-standard.spec.mjs",
+          "line": 135,
+          "column": 1
+        },
+        {
+          "title": "header: presentation changes do not lose working data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d97dc6e1a29d187f8101-a2b3295de3b7a6897d2d",
+          "file": "header-standard.spec.mjs",
+          "line": 153,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "history.spec.mjs",
+      "file": "history.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "history starts empty and is manual",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-383d5e51dd91af0a1201",
+          "file": "history.spec.mjs",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "missing forecasts prevent saving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-c9185dafecc90af61693",
+          "file": "history.spec.mjs",
+          "line": 79,
+          "column": 1
+        },
+        {
+          "title": "fractional bread decisions prevent saving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-0c247d2d03ce9c41693f",
+          "file": "history.spec.mjs",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "uncounted inventory can be reviewed before saving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-455284ec6b68a7bf30f5",
+          "file": "history.spec.mjs",
+          "line": 95,
+          "column": 1
+        },
+        {
+          "title": "confirmed blanks remain distinct from explicit zero",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-53e591c47fcfb8a69d8a",
+          "file": "history.spec.mjs",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "preserves raw fields, modified yields and immutable results after reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-de7c09426c4340ee3c9d",
+          "file": "history.spec.mjs",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "custom schedules and closed days export only relevant forecasts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-719fab5abc24f60373d6",
+          "file": "history.spec.mjs",
+          "line": 146,
+          "column": 1
+        },
+        {
+          "title": "numeric formatting and cleared fields do not create duplicates",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-cb9eb3bad26b9d9e8d60",
+          "file": "history.spec.mjs",
+          "line": 164,
+          "column": 1
+        },
+        {
+          "title": "revision can be cancelled then saved independently",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-67ebacb8790b46469836",
+          "file": "history.spec.mjs",
+          "line": 176,
+          "column": 1
+        },
+        {
+          "title": "date search matches delivery and can be cleared",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-00687466a8b617a25afa",
+          "file": "history.spec.mjs",
+          "line": 188,
+          "column": 1
+        },
+        {
+          "title": "inclusive range restricts JSON export",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-d0d37f2c32e2a7f313a4",
+          "file": "history.spec.mjs",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "reversed range prevents export",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-3367f2594e608f624989",
+          "file": "history.spec.mjs",
+          "line": 206,
+          "column": 1
+        },
+        {
+          "title": "comparison aligns reordered products and shows signed changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-fdf8837b8acaefdc0a4a",
+          "file": "history.spec.mjs",
+          "line": 215,
+          "column": 1
+        },
+        {
+          "title": "historical copy uses saved quantities without changing current order",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-55d44a6577af9000529b",
+          "file": "history.spec.mjs",
+          "line": 231,
+          "column": 1
+        },
+        {
+          "title": "clipboard denial offers read-only text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-9ca55bd04ee7e47e05b8",
+          "file": "history.spec.mjs",
+          "line": 245,
+          "column": 1
+        },
+        {
+          "title": "CSV includes Unicode, counts, dollar yields and only matching orders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-45b00d036349455952b6",
+          "file": "history.spec.mjs",
+          "line": 257,
+          "column": 1
+        },
+        {
+          "title": "print includes collapsed details and hides controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-bd604710d15bde89bb4b",
+          "file": "history.spec.mjs",
+          "line": 269,
+          "column": 1
+        },
+        {
+          "title": "history import merges without changing active data or settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-0614df6bf9388f9be4fb",
+          "file": "history.spec.mjs",
+          "line": 284,
+          "column": 1
+        },
+        {
+          "title": "duplicates in one file and across timestamps are ignored",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-f6ad24a7e423a339efd1",
+          "file": "history.spec.mjs",
+          "line": 303,
+          "column": 1
+        },
+        {
+          "title": "reject entire batch on tampered result",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-5ab7eb88828ed626dd5e",
+          "file": "history.spec.mjs",
+          "line": 315,
+          "column": 306
+        },
+        {
+          "title": "reject entire batch on invalid date",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-cca0c10f9d622bc33fbf",
+          "file": "history.spec.mjs",
+          "line": 315,
+          "column": 306
+        },
+        {
+          "title": "reject entire batch on unsafe product label",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-8fe67e0711ceef3c0389",
+          "file": "history.spec.mjs",
+          "line": 315,
+          "column": 306
+        },
+        {
+          "title": "reject entire batch on invalid inventory",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-e9d84122c16e07efb1ac",
+          "file": "history.spec.mjs",
+          "line": 315,
+          "column": 306
+        },
+        {
+          "title": "reject entire batch on missing forecast",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-7519d5103141152b2cb7",
+          "file": "history.spec.mjs",
+          "line": 315,
+          "column": 306
+        },
+        {
+          "title": "backup round trip includes history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-efaa7d9a5c772d4ec499",
+          "file": "history.spec.mjs",
+          "line": 329,
+          "column": 1
+        },
+        {
+          "title": "legacy restore retains history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-fc1c2f2cfe5634900dc7",
+          "file": "history.spec.mjs",
+          "line": 344,
+          "column": 1
+        },
+        {
+          "title": "delete requires confirmation and targets only the selected order",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-1897fd0f27b102ecb020",
+          "file": "history.spec.mjs",
+          "line": 361,
+          "column": 1
+        },
+        {
+          "title": "read-only history survives offline reload in dark mobile layout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-6ea19daaa5f8777f8598",
+          "file": "history.spec.mjs",
+          "line": 373,
+          "column": 1
+        },
+        {
+          "title": "history starts empty and is manual",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-b50a48ca79f870082db7",
+          "file": "history.spec.mjs",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "missing forecasts prevent saving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-031fc87703972c679599",
+          "file": "history.spec.mjs",
+          "line": 79,
+          "column": 1
+        },
+        {
+          "title": "fractional bread decisions prevent saving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-bfaec3decd2861578293",
+          "file": "history.spec.mjs",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "uncounted inventory can be reviewed before saving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-1373f429fdb1fe79095d",
+          "file": "history.spec.mjs",
+          "line": 95,
+          "column": 1
+        },
+        {
+          "title": "confirmed blanks remain distinct from explicit zero",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-98d6335f7de2e822d193",
+          "file": "history.spec.mjs",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "preserves raw fields, modified yields and immutable results after reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-f5a5b45fe0e4860b12d1",
+          "file": "history.spec.mjs",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "custom schedules and closed days export only relevant forecasts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-bff3509507cab1c57b6b",
+          "file": "history.spec.mjs",
+          "line": 146,
+          "column": 1
+        },
+        {
+          "title": "numeric formatting and cleared fields do not create duplicates",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-1d2418594ef29bae1088",
+          "file": "history.spec.mjs",
+          "line": 164,
+          "column": 1
+        },
+        {
+          "title": "revision can be cancelled then saved independently",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-000930a1377915fdd25d",
+          "file": "history.spec.mjs",
+          "line": 176,
+          "column": 1
+        },
+        {
+          "title": "date search matches delivery and can be cleared",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-134f12eca5339daf3d9c",
+          "file": "history.spec.mjs",
+          "line": 188,
+          "column": 1
+        },
+        {
+          "title": "inclusive range restricts JSON export",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-b97cc633f53574bcacb0",
+          "file": "history.spec.mjs",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "reversed range prevents export",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-54aa329f44ed1e01507e",
+          "file": "history.spec.mjs",
+          "line": 206,
+          "column": 1
+        },
+        {
+          "title": "comparison aligns reordered products and shows signed changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-4fc9ce422a792351942c",
+          "file": "history.spec.mjs",
+          "line": 215,
+          "column": 1
+        },
+        {
+          "title": "historical copy uses saved quantities without changing current order",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-28a05572cffe14d25647",
+          "file": "history.spec.mjs",
+          "line": 231,
+          "column": 1
+        },
+        {
+          "title": "clipboard denial offers read-only text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-cf8215dbaa1da091161c",
+          "file": "history.spec.mjs",
+          "line": 245,
+          "column": 1
+        },
+        {
+          "title": "CSV includes Unicode, counts, dollar yields and only matching orders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-83500c1a941bcd48e730",
+          "file": "history.spec.mjs",
+          "line": 257,
+          "column": 1
+        },
+        {
+          "title": "print includes collapsed details and hides controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-880541aae0177a712521",
+          "file": "history.spec.mjs",
+          "line": 269,
+          "column": 1
+        },
+        {
+          "title": "history import merges without changing active data or settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-4e8c064e85a8b9513bf9",
+          "file": "history.spec.mjs",
+          "line": 284,
+          "column": 1
+        },
+        {
+          "title": "duplicates in one file and across timestamps are ignored",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-473f0f1bd2ee4a688474",
+          "file": "history.spec.mjs",
+          "line": 303,
+          "column": 1
+        },
+        {
+          "title": "reject entire batch on tampered result",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-7d66ba93050a19a7777f",
+          "file": "history.spec.mjs",
+          "line": 315,
+          "column": 306
+        },
+        {
+          "title": "reject entire batch on invalid date",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-8ac2c3f92c37bc561297",
+          "file": "history.spec.mjs",
+          "line": 315,
+          "column": 306
+        },
+        {
+          "title": "reject entire batch on unsafe product label",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-9afb0efd6e5cd30a2afa",
+          "file": "history.spec.mjs",
+          "line": 315,
+          "column": 306
+        },
+        {
+          "title": "reject entire batch on invalid inventory",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-831fa5b00f69629e0e2c",
+          "file": "history.spec.mjs",
+          "line": 315,
+          "column": 306
+        },
+        {
+          "title": "reject entire batch on missing forecast",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-1331616ea419a139d1d7",
+          "file": "history.spec.mjs",
+          "line": 315,
+          "column": 306
+        },
+        {
+          "title": "backup round trip includes history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-c936da75e524e9feab65",
+          "file": "history.spec.mjs",
+          "line": 329,
+          "column": 1
+        },
+        {
+          "title": "legacy restore retains history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-e2ac2efa8f7602070e63",
+          "file": "history.spec.mjs",
+          "line": 344,
+          "column": 1
+        },
+        {
+          "title": "delete requires confirmation and targets only the selected order",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-d40993583b6f25a34e44",
+          "file": "history.spec.mjs",
+          "line": 361,
+          "column": 1
+        },
+        {
+          "title": "read-only history survives offline reload in dark mobile layout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "1729a24dd0d58b22d51c-34204c70306fb9da5b92",
+          "file": "history.spec.mjs",
+          "line": 373,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "modern-v200.spec.mjs",
+      "file": "modern-v200.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "four destinations and three order steps preserve the in-progress order",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9ec7ee31d9c843f9947b-ede1a54f185ccf995857",
+          "file": "modern-v200.spec.mjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "Modern Professional light tokens and active navigation remain legible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9ec7ee31d9c843f9947b-fa0dd1347a86da4cc05c",
+          "file": "modern-v200.spec.mjs",
+          "line": 58,
+          "column": 39
+        },
+        {
+          "title": "Modern Professional dark tokens and active navigation remain legible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9ec7ee31d9c843f9947b-5c941de36f7c4a3223c5",
+          "file": "modern-v200.spec.mjs",
+          "line": 58,
+          "column": 39
+        },
+        {
+          "title": "navigation fits narrow iPhone, landscape and desktop without covering the footer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9ec7ee31d9c843f9947b-0818893430a5bf1ba69c",
+          "file": "modern-v200.spec.mjs",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "title": "keyboard entry hides bottom navigation and retains forecast Next focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9ec7ee31d9c843f9947b-c622d097c49b914439a6",
+          "file": "modern-v200.spec.mjs",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "keyboard navigation retains focus and does not raise page exceptions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9ec7ee31d9c843f9947b-6a1ab09e564bc5275e0d",
+          "file": "modern-v200.spec.mjs",
+          "line": 135,
+          "column": 1
+        },
+        {
+          "title": "four destinations and three order steps preserve the in-progress order",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9ec7ee31d9c843f9947b-d4a4fe3806a51e4190ca",
+          "file": "modern-v200.spec.mjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "Modern Professional light tokens and active navigation remain legible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9ec7ee31d9c843f9947b-c66c50f340c612bd5dca",
+          "file": "modern-v200.spec.mjs",
+          "line": 58,
+          "column": 39
+        },
+        {
+          "title": "Modern Professional dark tokens and active navigation remain legible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9ec7ee31d9c843f9947b-da71f172d43d30921b44",
+          "file": "modern-v200.spec.mjs",
+          "line": 58,
+          "column": 39
+        },
+        {
+          "title": "navigation fits narrow iPhone, landscape and desktop without covering the footer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9ec7ee31d9c843f9947b-ff9ef42a18e34488472a",
+          "file": "modern-v200.spec.mjs",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "title": "keyboard entry hides bottom navigation and retains forecast Next focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9ec7ee31d9c843f9947b-e94aba598d9539f60565",
+          "file": "modern-v200.spec.mjs",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "keyboard navigation retains focus and does not raise page exceptions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9ec7ee31d9c843f9947b-c6aac9b5c0618a7224a9",
+          "file": "modern-v200.spec.mjs",
+          "line": 135,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "order.spec.mjs",
+      "file": "order.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "schedule, forecast keyboard and persistence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0b2714a95721a4f8cb8f-dc9755a5eecc4fc36b6f",
+          "file": "order.spec.mjs",
+          "line": 35,
+          "column": 1
+        },
+        {
+          "title": "inventory calculations and keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0b2714a95721a4f8cb8f-5e2a00b256838edf06ed",
+          "file": "order.spec.mjs",
+          "line": 48,
+          "column": 1
+        },
+        {
+          "title": "skipped warning, review and explicit zero",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0b2714a95721a4f8cb8f-86e9c31646e551fcd524",
+          "file": "order.spec.mjs",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "settings yields, theme and backup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0b2714a95721a4f8cb8f-f672e5b62135663a790e",
+          "file": "order.spec.mjs",
+          "line": 86,
+          "column": 1
+        },
+        {
+          "title": "third schedule and duplicate rejection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0b2714a95721a4f8cb8f-183fa206067e2d70cea4",
+          "file": "order.spec.mjs",
+          "line": 122,
+          "column": 1
+        },
+        {
+          "title": "mobile viewport and offline worker",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0b2714a95721a4f8cb8f-fc8cadfd8c79a3a9de4b",
+          "file": "order.spec.mjs",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "title": "schedule, forecast keyboard and persistence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0b2714a95721a4f8cb8f-b697bf72947e3aaf6509",
+          "file": "order.spec.mjs",
+          "line": 35,
+          "column": 1
+        },
+        {
+          "title": "inventory calculations and keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0b2714a95721a4f8cb8f-6148be7410272328ae81",
+          "file": "order.spec.mjs",
+          "line": 48,
+          "column": 1
+        },
+        {
+          "title": "skipped warning, review and explicit zero",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0b2714a95721a4f8cb8f-ea4732fb32c284c782dc",
+          "file": "order.spec.mjs",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "settings yields, theme and backup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0b2714a95721a4f8cb8f-bb2138881ba59da4c55c",
+          "file": "order.spec.mjs",
+          "line": 86,
+          "column": 1
+        },
+        {
+          "title": "third schedule and duplicate rejection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0b2714a95721a4f8cb8f-9ab88213e52d3cc8ed07",
+          "file": "order.spec.mjs",
+          "line": 122,
+          "column": 1
+        },
+        {
+          "title": "mobile viewport and offline worker",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0b2714a95721a4f8cb8f-dcd3f1f5b1882b95746c",
+          "file": "order.spec.mjs",
+          "line": 150,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "partial.spec.mjs",
+      "file": "partial.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Hot Dogs always-enabled partial input validation and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-110b6d27c6c2e61d56df",
+          "file": "partial.spec.mjs",
+          "line": 59,
+          "column": 3
+        },
+        {
+          "title": "Hot Dogs exact pack conversions and whole-case rounding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-4be04e8da5beaf54ab0b",
+          "file": "partial.spec.mjs",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "Hot Dogs saved partial quantities survive JSON, CSV and full backup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-f1357b4bc65c2e80798b",
+          "file": "partial.spec.mjs",
+          "line": 118,
+          "column": 3
+        },
+        {
+          "title": "Cheese always-enabled partial input validation and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-892c7ef0e5d41fa722a9",
+          "file": "partial.spec.mjs",
+          "line": 59,
+          "column": 3
+        },
+        {
+          "title": "Cheese exact pack conversions and whole-case rounding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-9d8dea1cb6a0dc56347b",
+          "file": "partial.spec.mjs",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "Cheese saved partial quantities survive JSON, CSV and full backup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-c9e163e2850ae2216042",
+          "file": "partial.spec.mjs",
+          "line": 118,
+          "column": 3
+        },
+        {
+          "title": "Lettuce always-enabled partial input validation and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-4ec18bbfbe3472d568fd",
+          "file": "partial.spec.mjs",
+          "line": 59,
+          "column": 3
+        },
+        {
+          "title": "Lettuce exact pack conversions and whole-case rounding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-8920b422f6e03e764319",
+          "file": "partial.spec.mjs",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "Lettuce saved partial quantities survive JSON, CSV and full backup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-cbcdb7887d5d0d0b44d9",
+          "file": "partial.spec.mjs",
+          "line": 118,
+          "column": 3
+        },
+        {
+          "title": "Mushrooms always-enabled partial input validation and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-21d18d579fddb2c712ee",
+          "file": "partial.spec.mjs",
+          "line": 59,
+          "column": 3
+        },
+        {
+          "title": "Mushrooms exact pack conversions and whole-case rounding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-a683cd3cc9c7df7e58a2",
+          "file": "partial.spec.mjs",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "Mushrooms saved partial quantities survive JSON, CSV and full backup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-355cc21071408cf9e4a2",
+          "file": "partial.spec.mjs",
+          "line": 118,
+          "column": 3
+        },
+        {
+          "title": "legacy backup with loose inventory replays original yields for all four products",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-d56bf8523faffd47a0c0",
+          "file": "partial.spec.mjs",
+          "line": 161,
+          "column": 1
+        },
+        {
+          "title": "reject unsupported counting preferences atomically",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-aad954a8863e546ae2b4",
+          "file": "partial.spec.mjs",
+          "line": 191,
+          "column": 1
+        },
+        {
+          "title": "partial mode and dark mobile layout work offline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-ea6b3844e01c48f361e4",
+          "file": "partial.spec.mjs",
+          "line": 204,
+          "column": 1
+        },
+        {
+          "title": "Hot Dogs always-enabled partial input validation and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-0076e833d9aa75bb13e9",
+          "file": "partial.spec.mjs",
+          "line": 59,
+          "column": 3
+        },
+        {
+          "title": "Hot Dogs exact pack conversions and whole-case rounding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-c92332470cc3503669fe",
+          "file": "partial.spec.mjs",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "Hot Dogs saved partial quantities survive JSON, CSV and full backup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-613b52b340bc9a3b2b1b",
+          "file": "partial.spec.mjs",
+          "line": 118,
+          "column": 3
+        },
+        {
+          "title": "Cheese always-enabled partial input validation and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-b9f52eb95e5d8fd116de",
+          "file": "partial.spec.mjs",
+          "line": 59,
+          "column": 3
+        },
+        {
+          "title": "Cheese exact pack conversions and whole-case rounding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-a7297000931198b22a6f",
+          "file": "partial.spec.mjs",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "Cheese saved partial quantities survive JSON, CSV and full backup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-02ff7f83e7172e40db5b",
+          "file": "partial.spec.mjs",
+          "line": 118,
+          "column": 3
+        },
+        {
+          "title": "Lettuce always-enabled partial input validation and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-11433ca5706394373016",
+          "file": "partial.spec.mjs",
+          "line": 59,
+          "column": 3
+        },
+        {
+          "title": "Lettuce exact pack conversions and whole-case rounding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-cc685a9ad70f75604cef",
+          "file": "partial.spec.mjs",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "Lettuce saved partial quantities survive JSON, CSV and full backup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-75fc3458a32de166619f",
+          "file": "partial.spec.mjs",
+          "line": 118,
+          "column": 3
+        },
+        {
+          "title": "Mushrooms always-enabled partial input validation and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-65ff4aa110f93de8d237",
+          "file": "partial.spec.mjs",
+          "line": 59,
+          "column": 3
+        },
+        {
+          "title": "Mushrooms exact pack conversions and whole-case rounding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-1b80b7c722f58cc21b93",
+          "file": "partial.spec.mjs",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "Mushrooms saved partial quantities survive JSON, CSV and full backup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-60bcd3c8fb735cfd2050",
+          "file": "partial.spec.mjs",
+          "line": 118,
+          "column": 3
+        },
+        {
+          "title": "legacy backup with loose inventory replays original yields for all four products",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-73c77a77abca8c027098",
+          "file": "partial.spec.mjs",
+          "line": 161,
+          "column": 1
+        },
+        {
+          "title": "reject unsupported counting preferences atomically",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-f5bdb35dad238abf2fdd",
+          "file": "partial.spec.mjs",
+          "line": 191,
+          "column": 1
+        },
+        {
+          "title": "partial mode and dark mobile layout work offline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "efdd916ce915997ac1fa-91c853b8640039154049",
+          "file": "partial.spec.mjs",
+          "line": 204,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "release.spec.mjs",
+      "file": "release.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "HTTPS automatic update preserves saved data and unrelated namespaces",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2db8d424d38564b5ab90-88048ac16efb09b337c3",
+          "file": "release.spec.mjs",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "mobile controls remain within viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2db8d424d38564b5ab90-28e556272f8864455eac",
+          "file": "release.spec.mjs",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "HTTPS automatic update preserves saved data and unrelated namespaces",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2db8d424d38564b5ab90-1a24dda3f037b93b97c0",
+          "file": "release.spec.mjs",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "mobile controls remain within viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2db8d424d38564b5ab90-a072ed5719018b0ce2fd",
+          "file": "release.spec.mjs",
+          "line": 50,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "safety.spec.mjs",
+      "file": "safety.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "safety manager exposes all products and persists method selection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-3ca66af1d43c534c58f5",
+          "file": "safety.spec.mjs",
+          "line": 90,
+          "column": 1
+        },
+        {
+          "title": "safety methods retain values and temporary overrides take priority",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-51d449ee9ad95e258b00",
+          "file": "safety.spec.mjs",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "safety history preserves original settings and exports coverage",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-293c5d93af234b5ee513",
+          "file": "safety.spec.mjs",
+          "line": 121,
+          "column": 1
+        },
+        {
+          "title": "safety backup validates retained values and restores settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-bfc0cba8522b24581eb3",
+          "file": "safety.spec.mjs",
+          "line": 140,
+          "column": 1
+        },
+        {
+          "title": "coverage planner refreshes immediately on daily forecast input",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-513188e48d16d74b33d2",
+          "file": "safety.spec.mjs",
+          "line": 171,
+          "column": 1
+        },
+        {
+          "title": "bulk safety preferences retain previous method values and new order clears overrides only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-2a8fd78e08124cd169b5",
+          "file": "safety.spec.mjs",
+          "line": 185,
+          "column": 1
+        },
+        {
+          "title": "desired coverage survives tab navigation, forecast edits and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-48a8efbeb24da08ab9b5",
+          "file": "safety.spec.mjs",
+          "line": 202,
+          "column": 1
+        },
+        {
+          "title": "target coverage selection inherits the matching planner target",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-084350622a7c7bf336c6",
+          "file": "safety.spec.mjs",
+          "line": 222,
+          "column": 1
+        },
+        {
+          "title": "blank safety stock values mean zero additional coverage without errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-8ca4b0ac6691ac8e8d88",
+          "file": "safety.spec.mjs",
+          "line": 240,
+          "column": 1
+        },
+        {
+          "title": "reset safety scopes independently with confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-3455267811153328f5e1",
+          "file": "safety.spec.mjs",
+          "line": 257,
+          "column": 1
+        },
+        {
+          "title": "backup restores saved planner targets",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-a79c7d46e424365d76ee",
+          "file": "safety.spec.mjs",
+          "line": 277,
+          "column": 1
+        },
+        {
+          "title": "bulk planner targets distinguish bread and standard and filter active products",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-7563458718b4f7c3f71e",
+          "file": "safety.spec.mjs",
+          "line": 288,
+          "column": 1
+        },
+        {
+          "title": "settings accordion and global appearance",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-b96aa6a1f6f59f691f58",
+          "file": "safety.spec.mjs",
+          "line": 312,
+          "column": 1
+        },
+        {
+          "title": "safety manager exposes all products and persists method selection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-c4d024fb54b7f75aa576",
+          "file": "safety.spec.mjs",
+          "line": 90,
+          "column": 1
+        },
+        {
+          "title": "safety methods retain values and temporary overrides take priority",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-1f71258bf005e09dfad6",
+          "file": "safety.spec.mjs",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "safety history preserves original settings and exports coverage",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-34da057998faf977fc88",
+          "file": "safety.spec.mjs",
+          "line": 121,
+          "column": 1
+        },
+        {
+          "title": "safety backup validates retained values and restores settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-f3a1aac30a38177a71b1",
+          "file": "safety.spec.mjs",
+          "line": 140,
+          "column": 1
+        },
+        {
+          "title": "coverage planner refreshes immediately on daily forecast input",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-96cff6454e94f2fd81d1",
+          "file": "safety.spec.mjs",
+          "line": 171,
+          "column": 1
+        },
+        {
+          "title": "bulk safety preferences retain previous method values and new order clears overrides only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-c6858285c9aa0e900d5b",
+          "file": "safety.spec.mjs",
+          "line": 185,
+          "column": 1
+        },
+        {
+          "title": "desired coverage survives tab navigation, forecast edits and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-a47faea3e102068676a1",
+          "file": "safety.spec.mjs",
+          "line": 202,
+          "column": 1
+        },
+        {
+          "title": "target coverage selection inherits the matching planner target",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-ed50a9e888e8622d9cca",
+          "file": "safety.spec.mjs",
+          "line": 222,
+          "column": 1
+        },
+        {
+          "title": "blank safety stock values mean zero additional coverage without errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-b8acf76a51787240fa14",
+          "file": "safety.spec.mjs",
+          "line": 240,
+          "column": 1
+        },
+        {
+          "title": "reset safety scopes independently with confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-052460dd0015eb7a1fb2",
+          "file": "safety.spec.mjs",
+          "line": 257,
+          "column": 1
+        },
+        {
+          "title": "backup restores saved planner targets",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-753e6c52e92bda8239c1",
+          "file": "safety.spec.mjs",
+          "line": 277,
+          "column": 1
+        },
+        {
+          "title": "bulk planner targets distinguish bread and standard and filter active products",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-6b83f504048e7d257caf",
+          "file": "safety.spec.mjs",
+          "line": 288,
+          "column": 1
+        },
+        {
+          "title": "settings accordion and global appearance",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "0049c1f8562512252e62-b5979308f3f9bd497106",
+          "file": "safety.spec.mjs",
+          "line": 312,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-20T19:55:04.145Z",
+    "duration": 224.56100000000004,
+    "expected": 0,
+    "skipped": 218,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

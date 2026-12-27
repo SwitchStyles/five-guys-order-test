@@ -17,7 +17,7 @@ jobs:
       - name: Node regression tests
         run: |
           set -o pipefail
-          node --test --test-reporter=tap --test-reporter-destination=node-test-report.txt --test-reporter=spec --test-reporter-destination=stdout tests/unit.test.mjs
+          node --test --test-reporter=tap --test-reporter-destination=node-test-report.txt --test-reporter=spec --test-reporter-destination=stdout tests/unit.test.mjs tests/icon-isolation.test.mjs
       - name: Verify registry dependency integrity
         run: node tests/verify-dependency-integrity.mjs
       - name: Install locked dependencies

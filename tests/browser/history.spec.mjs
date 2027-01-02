@@ -64,7 +64,7 @@ test('preserves raw fields, modified yields and immutable results after reload',
   await p.reload();const [r]=await archive(p);
   expect(await p.evaluate(()=>Object.isFrozen(state.history[0].counts.Cheese))).toBe(true);
   expect(r.counts.Cheese[1]).toBe('3');expect(r.products[7][2]).toBe(5000);
-  expect(r.items[0].quantity).toBe(3);expect(r.items[0].suggested).toBeCloseTo(50000/1868);
+  expect(r.items[0].quantity).toBe(3);expect(r.items[0].suggested).toBeCloseTo(50000/1842);
   expect(r.items[0].short).toBe(20000);expect(r.items[2].dates[0]).toBe('2026-12-16');
 });
 test('custom schedules and closed days export only relevant forecasts',async({page:p})=>{
@@ -116,7 +116,7 @@ test('clipboard denial offers read-only text',async({page:p})=>{
 test('CSV includes Unicode, counts, dollar yields and only matching orders',async({page:p})=>{
   await two(p);await p.getByLabel('Order date through').fill('2026-12-15');
   const csv=await download(p,'Export CSV');expect(csv.charCodeAt(0)).toBe(0xfeff);expect(csv).toContain('Jalapeños');
-  expect(csv).toContain('"Jars","0","3294"');expect(csv.split('\r\n').slice(1,-1)).toHaveLength(14);
+  expect(csv).toContain('"Jars","0","2435.25"');expect(csv.split('\r\n').slice(1,-1)).toHaveLength(14);
   expect(csv.split('\r\n').slice(1,-1).every(line=>line.startsWith('"2026-12-15"'))).toBe(true);
 });
 test('print includes collapsed details and hides controls',async({page:p})=>{
@@ -170,4 +170,42 @@ test('read-only history survives offline reload in dark mobile layout',async({pa
   await expect(p.locator('body')).toHaveClass('dark');await expect(p.locator('.recordDetail input')).toHaveCount(0);
   await expect(p.locator('.recordDetail')).toContainText('Hamburger Buns');
   expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);await context.setOffline(false);
+});
+
+test('Phase 1 legacy active defaults migrate once, preserving reordered/custom rows, safety and saved history',async({page:p})=>{
+ await p.goto('/');
+ const seeded=await p.evaluate(()=>{
+   state.order='2026-12-15';state.mode='tue';
+   for(const d of range(state.order,schedule().e))state.forecasts[d]={sales:'10000'};
+   state.counts.Pickles={0:'4'};state.final={'Hamburger Buns':'3','Hot Dog Buns':'1'};
+   state.safety={enabled:true,preferences:{'Ground Beef':{mode:'fixed',value:1}},overrides:{Pickles:{mode:'percentage',value:5}}};
+   state.products=state.products.map(x=>clone(phase1LegacyRows.find(y=>y[0]===x[0])??x));
+   const cheese=state.products.find(x=>x[0]==='Cheese');cheese[3][1][1]=1400;
+   state.products.reverse();state.dark=true;
+   state.history=[snapshot('2026-12-15T18:00:00.000Z')];
+   delete state.yieldRevision;save();return clone(state);
+ });
+ await p.reload();
+ const upgraded=await p.evaluate(()=>clone(state));
+ const expected={...seeded,yieldRevision:1,products:seeded.products.map(row=>
+   ({'Hamburger Buns':['Hamburger Buns','box',1842,[['Bags',184.2],['Racks',921]],true],
+     Pickles:['Pickles','case',9741,[['Jars',2435.25]],false],
+     Potatoes:['Potatoes','bag',767,[['Bags',767]],false],
+     'Ground Beef':['Ground Beef','case',710,[['Cases',710]],false],
+     Tomatoes:['Tomatoes','case',7981,[['Cases',7981]],false]}[row[0]]??row))};
+ expect(upgraded).toEqual(expected);
+ expect(upgraded.history).toEqual(seeded.history);
+ await p.evaluate(()=>{const beef=state.products.find(x=>x[0]==='Ground Beef');beef[2]=675;beef[3][0][1]=675;save()});
+ await p.reload();
+ expect(await p.evaluate(()=>state.products.find(x=>x[0]==='Ground Beef')[2])).toBe(675);
+ expect(await p.evaluate(()=>state.history)).toEqual(seeded.history);
+});
+test('Phase 1 restores pre-upgrade backups faithfully and retains old yields after reload',async({page:p})=>{
+ await p.goto('/');
+ const backup=await p.evaluate(()=>{
+   const b=clone(state);b.products=b.products.map(x=>clone(phase1LegacyRows.find(y=>y[0]===x[0])??x));delete b.yieldRevision;return b;
+ });
+ await p.evaluate(async data=>{window.confirm=()=>true;await restore(new File([JSON.stringify(data)],'legacy.json',{type:'application/json'}))},backup);
+ await p.reload();
+ expect(await p.evaluate(()=>clone(state))).toEqual({...backup,yieldRevision:1,history:[]});
 });

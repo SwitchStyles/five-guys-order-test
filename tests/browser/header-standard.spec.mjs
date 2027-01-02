@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
 
-const img=".app-mark",title=".brand-name",subtitle=".brand-meta",brand=".brand-row",name="Order Calculator",version="2.0.1";
+const img=".app-mark",title=".brand-name",subtitle=".brand-meta",brand=".brand-row",name="Order Calculator",version="2.0.2";
 const open=async p=>{await p.setViewportSize({width:390,height:844});await p.emulateMedia({colorScheme:'light'});await p.goto('/');await expect(p.locator('#network')).toHaveText('Online')};
 const artwork=async p=>{await expect(p.locator(img)).toBeVisible();await expect.poll(()=>p.locator(img).evaluate(i=>i.complete&&i.naturalWidth===192&&i.naturalHeight===192)).toBe(true)};
 test('header: actual decoded 192 px artwork',async({page:p})=>{await open(p);await artwork(p)});

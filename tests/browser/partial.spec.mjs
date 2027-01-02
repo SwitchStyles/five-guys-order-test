@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 
 const packs=[
   ['Hot Dogs','Bags',4,35752,8938],
-  ['Cheese','Sleeves',4,5407,1352],
+  ['Cheese','Sleeves',4,4689,1172.25],
   ['Lettuce','Heads',24,16234,676],
   ['Mushrooms','Bags',4,15308,3827]
 ];
